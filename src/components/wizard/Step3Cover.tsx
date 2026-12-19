@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Shield, Wrench, Check, Info, AlertCircle } from "lucide-react";
 import { useHearthStore } from "@/lib/store";
-import { step3Schema } from "@/lib/schema";
+
 
 export function Step3Cover() {
   const answers = useHearthStore((s) => s.answers);
@@ -14,17 +14,8 @@ export function Step3Cover() {
 
   const handleContinue = (e: React.FormEvent) => {
     e.preventDefault();
-    const result = step3Schema.safeParse({
-      coverPublicLiability: answers.coverPublicLiability,
-      coverBusinessEquipment: answers.coverBusinessEquipment,
-      equipmentCoverAmount: answers.equipmentCoverAmount,
-    });
-
-    if (!result.success) {
-      setError(
-        result.error.issues[0]?.message ??
-          "Please select both Public Liability and Business Equipment cover to continue."
-      );
+    if (!answers.coverPublicLiability && !answers.coverBusinessEquipment) {
+      setError("Please select at least one cover option to continue.");
       return;
     }
 
@@ -170,7 +161,7 @@ export function Step3Cover() {
                   </span>
                 </div>
                 <p className="text-sm sm:text-[15px] text-[#5C6963] leading-relaxed">
-                  Covers equipment kept on site—such as ovens, mixers, display counters, and POS hardware—against accidental damage, fire, or theft.
+                  Covers ovens, mixers, display counters, and POS hardware kept on site against accidental damage, fire, or theft.
                 </p>
                 <p className="text-xs sm:text-sm font-semibold text-[#1D1D1D] pt-0.5">
                   Excess: £250 per equipment claim
