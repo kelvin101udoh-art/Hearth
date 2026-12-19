@@ -217,11 +217,13 @@ export function Step5Summary() {
             </div>
             <div className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
               <dt className="text-[#5C6963] font-medium">Primary contact</dt>
-              <dd className="sm:col-span-2 font-semibold text-[#1D1D1D]">
-                {answers.contactName}{" "}
-                <span className="font-normal text-[#5C6963]">
-                  ({answers.contactEmail})
-                </span>
+              <dd className="sm:col-span-2 space-y-0.5">
+                <div className="font-semibold text-[#1D1D1D]">
+                  {answers.contactName}
+                </div>
+                <div className="text-xs font-medium text-[#5C6963]">
+                  {answers.contactEmail}
+                </div>
               </dd>
             </div>
           </dl>
