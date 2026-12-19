@@ -77,7 +77,7 @@ The floating **Trial Controls** drawer lets reviewers verify resilience without 
 - **Payment failure (preserve £82):** Keeps the accepted £82 quote and test details intact without issuing a policy.
 - **Quick actions:** `Fill Bakery`, `Fill Card`, and `Reset Prototype to Step 1`.
 
-> Leave all failure toggles **OFF** and the drawer collapsed before external review.
+> All failure toggles default to **OFF** with the drawer collapsed for standard walkthroughs.
 
 ## Deliberate Trade-Offs
 
