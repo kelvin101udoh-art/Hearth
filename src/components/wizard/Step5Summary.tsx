@@ -8,6 +8,11 @@ import {
   Loader2,
   AlertTriangle,
   RefreshCw,
+  Building2,
+  ShieldCheck,
+  SlidersHorizontal,
+  Lock,
+  Info,
 } from "lucide-react";
 import { useHearthStore } from "@/lib/store";
 import { COVER_DETAILS } from "@/lib/fixtures";
@@ -50,6 +55,7 @@ export function Step5Summary() {
   const formattedEquipment = formatGbp(answers.equipmentCoverAmount || "15000");
   const formattedTurnover = formatGbp(answers.annualTurnover);
   const formattedStartDate = formatLongUkDate(answers.coverStartDate);
+
   const plLimitNumeric = Number(answers.publicLiabilityLimit || "1000000");
   const formattedPlLimit = `Up to £${plLimitNumeric.toLocaleString("en-GB")}`;
   const shortPlLimit = `£${plLimitNumeric / 1000000}M Public Liability`;
@@ -63,20 +69,20 @@ export function Step5Summary() {
 
   if (isGenerating) {
     return (
-      <div className="py-10 text-center space-y-6">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#1D1D1D]/10 text-[#1D1D1D]">
+      <div className="py-12 px-6 rounded-2xl bg-white border border-[#E6E1D6] shadow-xs text-center space-y-6">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#FFF3EC] text-[#FF5C00]">
           <Loader2 className="w-7 h-7 animate-spin" />
         </div>
         <div className="space-y-1.5">
-          <h2 className="text-xl font-semibold text-[#1D1D1D]">
+          <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-[#1D1D1D]">
             Building your quote for {answers.businessName || "your business"}...
           </h2>
-          <p className="text-sm text-[#5C6963]">
+          <p className="text-sm sm:text-base text-[#5C6963]">
             Checking your business profile and selected cover limits.
           </p>
         </div>
 
-        <div className="max-w-xs mx-auto text-left space-y-2.5 pt-2">
+        <div className="max-w-sm mx-auto text-left space-y-3 pt-2 border-t border-[#F1EDE4]">
           {[
             "Verifying business activity & premises",
             `Applying ${coverSummaryText || "selected cover limits"}`,
@@ -84,7 +90,7 @@ export function Step5Summary() {
           ].map((label, idx) => (
             <div
               key={label}
-              className="flex items-center gap-2.5 text-sm text-[#16221D]"
+              className="flex items-center gap-3 text-sm font-medium text-[#1D1D1D]"
             >
               {idx < 2 ? (
                 <CheckCircle2 className="w-4 h-4 text-[#1D1D1D] shrink-0" />
@@ -130,7 +136,7 @@ export function Step5Summary() {
           Review your application.
         </h1>
         <p className="text-base sm:text-lg font-medium text-[#5C6963]">
-          Check your details below before we generate your monthly quote.
+          Confirm your details below before we calculate your monthly rate.
         </p>
       </div>
 
@@ -138,15 +144,15 @@ export function Step5Summary() {
       {isFailed && quoteError && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-3"
+          className="p-4 sm:p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-3"
         >
-          <div className="flex items-start gap-2.5">
-            <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-rose-900">
+              <p className="text-sm font-bold text-rose-900">
                 Quote generation failed
               </p>
-              <p className="text-xs text-rose-700 leading-relaxed">
+              <p className="text-xs sm:text-sm text-rose-700 leading-relaxed">
                 {quoteError}
               </p>
             </div>
@@ -154,7 +160,7 @@ export function Step5Summary() {
           <button
             type="button"
             onClick={handleSubmit}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Retry quote generation</span>
@@ -162,141 +168,188 @@ export function Step5Summary() {
         </div>
       )}
 
-      {/* Summary Sections */}
+      {/* Enterprise Summary Cards */}
       <div className="space-y-4">
         {/* Section 1: Business & Contact */}
-        <section className="rounded-2xl border border-[#E6E1D6] bg-white overflow-hidden">
-          <div className="flex items-center justify-between px-5 py-3.5 bg-[#FAF8F4] border-b border-[#E6E1D6]">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1D1D1D]">
-              Business &amp; Contact Details
-            </h2>
+        <section className="rounded-2xl border border-[#E2DDD2] bg-white shadow-2xs overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-4 bg-[#FAF9F6] border-b border-[#ECE8DF]">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[#1D1D1D] text-white flex items-center justify-center shrink-0">
+                <Building2 className="w-4 h-4" />
+              </span>
+              <h2 className="text-sm font-bold tracking-[-0.01em] text-[#1D1D1D]">
+                Business &amp; Contact Details
+              </h2>
+            </div>
             <button
               type="button"
               onClick={() => setCurrentStep(2)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D1D1D] hover:underline"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D8D3C8] bg-white hover:border-[#1D1D1D] text-xs font-semibold text-[#1D1D1D] transition-colors"
             >
               <Pencil className="w-3 h-3" />
               <span>Edit</span>
             </button>
           </div>
-          <dl className="divide-y divide-[#F1EDE4] text-sm">
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Business name</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D]">
+          <dl className="divide-y divide-[#F2EFE8] text-sm">
+            <div className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <dt className="text-[#5C6963] font-medium">Business name</dt>
+              <dd className="sm:col-span-2 font-semibold text-[#1D1D1D]">
                 {answers.businessName}
               </dd>
             </div>
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Activity</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D]">
+            <div className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <dt className="text-[#5C6963] font-medium">Activity</dt>
+              <dd className="sm:col-span-2 font-semibold text-[#1D1D1D]">
                 {answers.businessActivity}
               </dd>
             </div>
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Premises</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D]">
+            <div className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <dt className="text-[#5C6963] font-medium">Premises</dt>
+              <dd className="sm:col-span-2 font-semibold text-[#1D1D1D]">
                 {answers.premises}
               </dd>
             </div>
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Address</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D]">
+            <div className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <dt className="text-[#5C6963] font-medium">Address</dt>
+              <dd className="sm:col-span-2 font-semibold text-[#1D1D1D]">
                 {answers.businessAddress}
               </dd>
             </div>
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Contact</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D]">
-                {answers.contactName} ({answers.contactEmail})
+            <div className="px-5 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+              <dt className="text-[#5C6963] font-medium">Primary contact</dt>
+              <dd className="sm:col-span-2 font-semibold text-[#1D1D1D]">
+                {answers.contactName}{" "}
+                <span className="font-normal text-[#5C6963]">
+                  ({answers.contactEmail})
+                </span>
               </dd>
             </div>
           </dl>
         </section>
 
-        {/* Section 2: Selected Cover */}
-        <section className="rounded-2xl border border-[#E6E1D6] bg-white overflow-hidden">
-          <div className="flex items-center justify-between px-5 py-3.5 bg-[#FAF8F4] border-b border-[#E6E1D6]">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1D1D1D]">
-              Cover Selection
-            </h2>
+        {/* Section 2: Cover Selection */}
+        <section className="rounded-2xl border border-[#E2DDD2] bg-white shadow-2xs overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-4 bg-[#FAF9F6] border-b border-[#ECE8DF]">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[#FFF3EC] text-[#FF5C00] flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4" />
+              </span>
+              <h2 className="text-sm font-bold tracking-[-0.01em] text-[#1D1D1D]">
+                Cover Schedule
+              </h2>
+            </div>
             <button
               type="button"
               onClick={() => setCurrentStep(3)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D1D1D] hover:underline"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D8D3C8] bg-white hover:border-[#1D1D1D] text-xs font-semibold text-[#1D1D1D] transition-colors"
             >
               <Pencil className="w-3 h-3" />
               <span>Edit</span>
             </button>
           </div>
-          <dl className="divide-y divide-[#F1EDE4] text-sm">
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Public liability</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D]">
-                {answers.coverPublicLiability
-                  ? formattedPlLimit
-                  : "Not included"}
+          <dl className="divide-y divide-[#F2EFE8] text-sm">
+            <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <dt className="text-[#5C6963] font-medium">Public liability</dt>
+              <dd className="flex items-center gap-2.5">
+                {answers.coverPublicLiability ? (
+                  <>
+                    <span className="font-bold text-[#1D1D1D] tabular-nums">
+                      {formattedPlLimit}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">
+                      Included
+                    </span>
+                  </>
+                ) : (
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#F3F1EC] text-[11px] font-semibold text-[#5C6963]">
+                    Not included
+                  </span>
+                )}
               </dd>
             </div>
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Business equipment</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D] tabular-nums">
-                {answers.coverBusinessEquipment
-                  ? `${formattedEquipment} (${COVER_DETAILS.equipmentExcess})`
-                  : "Not included"}
+            <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <dt className="text-[#5C6963] font-medium">Business equipment</dt>
+              <dd className="flex items-center gap-2.5">
+                {answers.coverBusinessEquipment ? (
+                  <>
+                    <span className="font-bold text-[#1D1D1D] tabular-nums">
+                      {formattedEquipment}
+                      <span className="font-normal text-[#5C6963]">
+                        {" "}
+                        ({COVER_DETAILS.equipmentExcess})
+                      </span>
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">
+                      Included
+                    </span>
+                  </>
+                ) : (
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#F3F1EC] text-[11px] font-semibold text-[#5C6963]">
+                    Not included
+                  </span>
+                )}
               </dd>
             </div>
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Exclusion</dt>
-              <dd className="sm:col-span-2 font-medium text-[#FF5C00]">
+            <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 bg-[#FFF9F5]">
+              <dt className="inline-flex items-center gap-1.5 text-[#5C6963] font-medium">
+                <Info className="w-3.5 h-3.5 text-[#FF5C00]" />
+                <span>Policy exclusion</span>
+              </dt>
+              <dd className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FFF0E6] border border-[#FFD6BC] text-xs font-semibold text-[#C94700]">
                 {COVER_DETAILS.exclusion} excluded
               </dd>
             </div>
           </dl>
         </section>
 
-        {/* Section 3: Operations & Team */}
-        <section className="rounded-2xl border border-[#E6E1D6] bg-white overflow-hidden">
-          <div className="flex items-center justify-between px-5 py-3.5 bg-[#FAF8F4] border-b border-[#E6E1D6]">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1D1D1D]">
-              Operations &amp; Team
-            </h2>
+        {/* Section 3: Operations & Team (Compact 2-column metric grid) */}
+        <section className="rounded-2xl border border-[#E2DDD2] bg-white shadow-2xs overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-4 bg-[#FAF9F6] border-b border-[#ECE8DF]">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[#F3F1EC] text-[#1D1D1D] flex items-center justify-center shrink-0">
+                <SlidersHorizontal className="w-4 h-4" />
+              </span>
+              <h2 className="text-sm font-bold tracking-[-0.01em] text-[#1D1D1D]">
+                Underwriting Profile
+              </h2>
+            </div>
             <button
               type="button"
               onClick={() => setCurrentStep(4)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D1D1D] hover:underline"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D8D3C8] bg-white hover:border-[#1D1D1D] text-xs font-semibold text-[#1D1D1D] transition-colors"
             >
               <Pencil className="w-3 h-3" />
               <span>Edit</span>
             </button>
           </div>
-          <dl className="divide-y divide-[#F1EDE4] text-sm">
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Trading since</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D] tabular-nums">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:gap-px bg-[#F2EFE8]">
+            <div className="px-5 py-3.5 bg-white space-y-0.5">
+              <dt className="text-xs font-medium text-[#5C6963]">Trading since</dt>
+              <dd className="text-sm font-bold text-[#1D1D1D] tabular-nums">
                 {answers.tradingSince}
               </dd>
             </div>
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Annual turnover</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D] tabular-nums">
+            <div className="px-5 py-3.5 bg-white space-y-0.5">
+              <dt className="text-xs font-medium text-[#5C6963]">Annual turnover</dt>
+              <dd className="text-sm font-bold text-[#1D1D1D] tabular-nums">
                 {formattedTurnover}
               </dd>
             </div>
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Employees</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D] tabular-nums">
+            <div className="px-5 py-3.5 bg-white space-y-0.5">
+              <dt className="text-xs font-medium text-[#5C6963]">Employees</dt>
+              <dd className="text-sm font-bold text-[#1D1D1D] tabular-nums">
                 {answers.employees ?? answers.employeesInput}
               </dd>
             </div>
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Previous claims</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D]">
+            <div className="px-5 py-3.5 bg-white space-y-0.5">
+              <dt className="text-xs font-medium text-[#5C6963]">Previous claims (3 yrs)</dt>
+              <dd className="text-sm font-bold text-[#1D1D1D]">
                 {answers.previousClaims}
               </dd>
             </div>
-            <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
-              <dt className="text-[#5C6963]">Cover start date</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D]">
+            <div className="px-5 py-3.5 bg-white space-y-0.5 sm:col-span-2">
+              <dt className="text-xs font-medium text-[#5C6963]">Cover start date</dt>
+              <dd className="text-sm font-bold text-[#1D1D1D]">
                 {formattedStartDate}
               </dd>
             </div>
@@ -304,13 +357,18 @@ export function Step5Summary() {
         </section>
       </div>
 
-      {/* Footer CTA */}
-      <div className="pt-2 flex items-center justify-end">
+      {/* Trust strip + Footer CTA */}
+      <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <p className="inline-flex items-center gap-2 text-xs font-medium text-[#5C6963]">
+          <Lock className="w-3.5 h-3.5 text-[#1D1D1D] shrink-0" />
+          <span>No obligation to buy. Generating your quote won&apos;t affect your credit score.</span>
+        </p>
+
         <button
           type="button"
           onClick={handleSubmit}
           disabled={isGenerating}
-          className="w-full sm:w-auto min-w-[220px] px-10 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-60 text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2"
+          className="w-full sm:w-auto shrink-0 min-w-[220px] px-10 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-60 text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2"
         >
           Generate my quote
         </button>
