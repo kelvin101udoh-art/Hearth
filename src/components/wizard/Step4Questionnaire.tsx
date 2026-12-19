@@ -69,7 +69,7 @@ export function Step4Questionnaire() {
           <ClipboardList className="w-3.5 h-3.5" />
           <span>Step 4 of 5 · Operations &amp; Team</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#1D1D1D]">
+        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.1] tracking-[-0.025em] text-[#1D1D1D]">
           A few final details for your rate
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -81,7 +81,7 @@ export function Step4Questionnaire() {
         {/* Trading since & Annual turnover */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label htmlFor="tradingSince" className="block text-sm font-medium text-[#16221D]">
+            <label htmlFor="tradingSince" className="block text-base font-semibold text-[#1D1D1D]">
               Trading since (year)
             </label>
             <input
@@ -109,7 +109,7 @@ export function Step4Questionnaire() {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="annualTurnover" className="block text-sm font-medium text-[#16221D]">
+            <label htmlFor="annualTurnover" className="block text-base font-semibold text-[#1D1D1D]">
               Estimated annual turnover
             </label>
             <div className="relative">
@@ -144,7 +144,7 @@ export function Step4Questionnaire() {
 
         {/* Employees Count */}
         <div className="space-y-1.5">
-          <label htmlFor="employeesInput" className="block text-sm font-medium text-[#16221D]">
+          <label htmlFor="employeesInput" className="block text-base font-semibold text-[#1D1D1D]">
             Number of employees
           </label>
           <input
@@ -176,7 +176,7 @@ export function Step4Questionnaire() {
 
         {/* Previous Claims */}
         <div className="space-y-2">
-          <span className="block text-sm font-medium text-[#16221D]">
+          <span className="block text-base font-semibold text-[#1D1D1D]">
             Have you had any insurance claims in the last 3 years?
           </span>
           <div className="flex items-center gap-3">
@@ -214,7 +214,7 @@ export function Step4Questionnaire() {
         {/* Equipment cover amount & Cover start date */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label htmlFor="equipmentCoverAmount" className="block text-sm font-medium text-[#16221D]">
+            <label htmlFor="equipmentCoverAmount" className="block text-base font-semibold text-[#1D1D1D]">
               Business equipment cover amount
             </label>
             <div className="relative">
@@ -235,7 +235,7 @@ export function Step4Questionnaire() {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="coverStartDate" className="block text-sm font-medium text-[#16221D]">
+            <label htmlFor="coverStartDate" className="block text-base font-semibold text-[#1D1D1D]">
               Cover start date
             </label>
             <input
@@ -266,7 +266,7 @@ export function Step4Questionnaire() {
         <button
           type="button"
           onClick={() => setCurrentStep(3)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#D9D3C7] bg-white hover:bg-[#FAF8F4] text-sm font-medium text-[#16221D] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#D9D3C7] bg-white hover:bg-[#FAF8F4] text-base font-semibold text-[#1D1D1D] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
@@ -274,7 +274,7 @@ export function Step4Questionnaire() {
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-2 min-w-[200px] px-10 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
         >
           <span>Review answers</span>
           <ArrowRight className="w-4 h-4" />

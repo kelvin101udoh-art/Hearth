@@ -122,7 +122,7 @@ export default function CheckoutPage() {
           <span>Back to quote review</span>
         </button>
 
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#1D1D1D]">
+        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.1] tracking-[-0.025em] text-[#1D1D1D]">
           Demo checkout
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -192,7 +192,7 @@ export default function CheckoutPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="cardholderName"
-                className="block text-sm font-medium text-[#16221D]"
+                className="block text-base font-semibold text-[#1D1D1D]"
               >
                 Name on card
               </label>
@@ -224,7 +224,7 @@ export default function CheckoutPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="cardNumber"
-                className="block text-sm font-medium text-[#16221D]"
+                className="block text-base font-semibold text-[#1D1D1D]"
               >
                 Test card number
               </label>
@@ -258,7 +258,7 @@ export default function CheckoutPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="expiry"
-                  className="block text-sm font-medium text-[#16221D]"
+                  className="block text-base font-semibold text-[#1D1D1D]"
                 >
                   Expiry (MM/YY)
                 </label>
@@ -289,7 +289,7 @@ export default function CheckoutPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="cvc"
-                  className="block text-sm font-medium text-[#16221D]"
+                  className="block text-base font-semibold text-[#1D1D1D]"
                 >
                   CVC
                 </label>
@@ -321,7 +321,7 @@ export default function CheckoutPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="billingPostcode"
-                  className="block text-sm font-medium text-[#16221D]"
+                  className="block text-base font-semibold text-[#1D1D1D]"
                 >
                   Billing postcode
                 </label>
@@ -355,7 +355,7 @@ export default function CheckoutPage() {
             <button
               type="submit"
               disabled={isProcessing}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-70 disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-70 disabled:cursor-not-allowed text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
             >
               {isProcessing ? (
                 <>

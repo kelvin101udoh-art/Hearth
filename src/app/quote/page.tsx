@@ -81,7 +81,7 @@ export default function QuoteReviewPage() {
           <FileText className="w-3.5 h-3.5" />
           <span>Your Tailored Quote</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#1D1D1D]">
+        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.1] tracking-[-0.025em] text-[#1D1D1D]">
           Business insurance for {answers.businessName || "Willow Bakery"}
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -425,7 +425,7 @@ export default function QuoteReviewPage() {
                 type="button"
                 disabled={!canProceedToCheckout}
                 onClick={() => router.push("/checkout")}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] disabled:bg-[#D5D0C5] disabled:text-[#6E7873] disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] disabled:bg-[#D5D0C5] disabled:text-[#6E7873] disabled:cursor-not-allowed text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
               >
                 <span>Continue to checkout</span>
                 <ArrowRight className="w-4 h-4" />

@@ -77,7 +77,7 @@ export function Step5Summary() {
           <CheckCircle2 className="w-3.5 h-3.5" />
           <span>Step 5 of 5 · Check Your Answers</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#1D1D1D]">
+        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.1] tracking-[-0.025em] text-[#1D1D1D]">
           Review your application
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -255,7 +255,7 @@ export function Step5Summary() {
         <button
           type="button"
           onClick={() => setCurrentStep(4)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#D9D3C7] bg-white hover:bg-[#FAF8F4] text-sm font-medium text-[#16221D] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#D9D3C7] bg-white hover:bg-[#FAF8F4] text-base font-semibold text-[#1D1D1D] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
@@ -265,7 +265,7 @@ export function Step5Summary() {
           type="button"
           onClick={handleSubmit}
           disabled={isGenerating}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-2 min-w-[200px] px-10 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-60 text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
         >
           <span>Generate my quote</span>
           <ArrowRight className="w-4 h-4" />
