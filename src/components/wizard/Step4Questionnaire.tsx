@@ -65,11 +65,11 @@ export function Step4Questionnaire() {
   return (
     <form onSubmit={handleContinue} noValidate className="space-y-6">
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#D96B27]">
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF5C00]">
           <ClipboardList className="w-3.5 h-3.5" />
           <span>Step 4 of 5 · Operations &amp; Team</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#11382C]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#1D1D1D]">
           A few final details for your rate
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -95,10 +95,10 @@ export function Step4Questionnaire() {
               }}
               placeholder="e.g. 2023"
               aria-invalid={!!errors.tradingSince}
-              className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#11382C]/20 ${
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 ${
                 errors.tradingSince
                   ? "border-rose-500"
-                  : "border-[#D9D3C7] focus:border-[#11382C]"
+                  : "border-[#D9D3C7] focus:border-[#1D1D1D]"
               }`}
             />
             {errors.tradingSince && (
@@ -127,10 +127,10 @@ export function Step4Questionnaire() {
                 }}
                 placeholder="180000"
                 aria-invalid={!!errors.annualTurnover}
-                className={`w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#11382C]/20 ${
+                className={`w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 ${
                   errors.annualTurnover
                     ? "border-rose-500"
-                    : "border-[#D9D3C7] focus:border-[#11382C]"
+                    : "border-[#D9D3C7] focus:border-[#1D1D1D]"
                 }`}
               />
             </div>
@@ -158,10 +158,10 @@ export function Step4Questionnaire() {
             }}
             placeholder="e.g. 2"
             aria-invalid={!!errors.employeesInput}
-            className={`w-full sm:w-48 px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#11382C]/20 ${
+            className={`w-full sm:w-48 px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 ${
               errors.employeesInput
                 ? "border-rose-500"
-                : "border-[#D9D3C7] focus:border-[#11382C]"
+                : "border-[#D9D3C7] focus:border-[#1D1D1D]"
             }`}
           />
           <p className="text-xs text-[#5C6963]">
@@ -193,16 +193,16 @@ export function Step4Questionnaire() {
                   aria-pressed={selected}
                   className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-sm font-medium transition-colors ${
                     selected
-                      ? "border-[#11382C] bg-[#11382C]/[0.05] text-[#11382C]"
+                      ? "border-[#1D1D1D] bg-[#1D1D1D]/[0.05] text-[#1D1D1D]"
                       : "border-[#D9D3C7] bg-white text-[#16221D] hover:bg-[#FAF8F4]"
                   }`}
                 >
                   <span
                     className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                      selected ? "border-[#11382C]" : "border-[#CFC8BA]"
+                      selected ? "border-[#1D1D1D]" : "border-[#CFC8BA]"
                     }`}
                   >
-                    {selected && <span className="w-2 h-2 rounded-full bg-[#11382C]" />}
+                    {selected && <span className="w-2 h-2 rounded-full bg-[#1D1D1D]" />}
                   </span>
                   <span>{option === "None" ? "No claims" : option}</span>
                 </button>
@@ -229,7 +229,7 @@ export function Step4Questionnaire() {
                   updateAnswers({ equipmentCoverAmount: e.target.value });
                   clearFieldError("equipmentCoverAmount");
                 }}
-                className="w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-white border border-[#D9D3C7] text-sm text-[#16221D] tabular-nums focus:outline-none focus:border-[#11382C] focus:ring-2 focus:ring-[#11382C]/20"
+                className="w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-white border border-[#D9D3C7] text-sm text-[#16221D] tabular-nums focus:outline-none focus:border-[#1D1D1D] focus:ring-2 focus:ring-[#1D1D1D]/20"
               />
             </div>
           </div>
@@ -246,7 +246,7 @@ export function Step4Questionnaire() {
                 updateAnswers({ coverStartDate: e.target.value });
                 clearFieldError("coverStartDate");
               }}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D9D3C7] text-sm text-[#16221D] tabular-nums focus:outline-none focus:border-[#11382C] focus:ring-2 focus:ring-[#11382C]/20"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D9D3C7] text-sm text-[#16221D] tabular-nums focus:outline-none focus:border-[#1D1D1D] focus:ring-2 focus:ring-[#1D1D1D]/20"
             />
           </div>
         </div>
@@ -274,7 +274,7 @@ export function Step4Questionnaire() {
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D96B27] hover:bg-[#BE591B] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
         >
           <span>Review answers</span>
           <ArrowRight className="w-4 h-4" />

@@ -88,12 +88,12 @@ export function Step2Details() {
         <button
           type="button"
           onClick={() => setCurrentStep(1)}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C6963] hover:text-[#11382C] transition-colors mb-1"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C6963] hover:text-[#1D1D1D] transition-colors mb-1"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to business activity</span>
         </button>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#11382C]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#1D1D1D]">
           Now, let&apos;s find your business.
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -121,10 +121,10 @@ export function Step2Details() {
             }}
             placeholder="Search your business name"
             aria-invalid={!!errors.businessName}
-            className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${
+            className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
               errors.businessName
                 ? "border-rose-500"
-                : "border-[#D5CFC2] focus:border-[#11382C]"
+                : "border-[#D5CFC2] focus:border-[#1D1D1D]"
             }`}
           />
         </div>
@@ -153,9 +153,9 @@ export function Step2Details() {
               className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[#FAF8F4] transition-colors"
             >
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#D96B27] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#FF5C00] shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-semibold text-[#11382C]">
+                  <p className="text-sm font-semibold text-[#1D1D1D]">
                     {WILLOW_BAKERY_FIXTURE.businessName}
                   </p>
                   <p className="text-xs text-[#5C6963]">
@@ -186,22 +186,22 @@ export function Step2Details() {
               <rect x="160" y="54" width="44" height="42" rx="4" fill="#E5DFD2" />
               <rect x="340" y="54" width="60" height="42" rx="4" fill="#E5DFD2" />
               <rect x="490" y="54" width="52" height="42" rx="4" fill="#E5DFD2" />
-              <circle cx="320" cy="76" r="22" fill="#11382C" fillOpacity="0.12" />
-              <circle cx="320" cy="76" r="7" fill="#D96B27" stroke="#FFFFFF" strokeWidth="2.5" />
+              <circle cx="320" cy="76" r="22" fill="#1D1D1D" fillOpacity="0.12" />
+              <circle cx="320" cy="76" r="7" fill="#FF5C00" stroke="#FFFFFF" strokeWidth="2.5" />
             </svg>
-            <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 border border-[#E6E1D6] text-[11px] font-semibold text-[#11382C] shadow-xs">
+            <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 border border-[#E6E1D6] text-[11px] font-semibold text-[#1D1D1D] shadow-xs">
               We found your shop
             </div>
           </div>
           <div className="p-4 flex items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-[#11382C]">
+              <p className="text-sm font-semibold text-[#1D1D1D]">
                 {answers.businessName}
               </p>
               <p className="text-xs text-[#5C6963]">{answers.businessAddress}</p>
             </div>
-            <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#11382C] font-medium">
-              <ShieldCheck className="w-4 h-4 text-[#11382C]" />
+            <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#1D1D1D] font-medium">
+              <ShieldCheck className="w-4 h-4 text-[#1D1D1D]" />
               <span>Bristol, UK verified</span>
             </div>
           </div>
@@ -224,10 +224,10 @@ export function Step2Details() {
             }}
             placeholder="e.g. One leased shop with equipment kept on site"
             aria-invalid={!!errors.premises}
-            className={`w-full px-4 py-3 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${
+            className={`w-full px-4 py-3 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
               errors.premises
                 ? "border-rose-500"
-                : "border-[#D5CFC2] focus:border-[#11382C]"
+                : "border-[#D5CFC2] focus:border-[#1D1D1D]"
             }`}
           />
           {errors.premises && (
@@ -251,10 +251,10 @@ export function Step2Details() {
             }}
             placeholder="e.g. 24 Willow Lane, Bristol, BS1 4QA"
             aria-invalid={!!errors.businessAddress}
-            className={`w-full px-4 py-3 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${
+            className={`w-full px-4 py-3 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
               errors.businessAddress
                 ? "border-rose-500"
-                : "border-[#D5CFC2] focus:border-[#11382C]"
+                : "border-[#D5CFC2] focus:border-[#1D1D1D]"
             }`}
           />
           {errors.businessAddress && (
@@ -279,10 +279,10 @@ export function Step2Details() {
               }}
               placeholder="e.g. Alex Morgan"
               aria-invalid={!!errors.contactName}
-              className={`w-full px-4 py-3 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${
+              className={`w-full px-4 py-3 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
                 errors.contactName
                   ? "border-rose-500"
-                  : "border-[#D5CFC2] focus:border-[#11382C]"
+                  : "border-[#D5CFC2] focus:border-[#1D1D1D]"
               }`}
             />
             {errors.contactName && (
@@ -306,10 +306,10 @@ export function Step2Details() {
               }}
               placeholder="e.g. alex@willowbakery.example"
               aria-invalid={!!errors.contactEmail}
-              className={`w-full px-4 py-3 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${
+              className={`w-full px-4 py-3 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
                 errors.contactEmail
                   ? "border-rose-500"
-                  : "border-[#D5CFC2] focus:border-[#11382C]"
+                  : "border-[#D5CFC2] focus:border-[#1D1D1D]"
               }`}
             />
             {errors.contactEmail && (
@@ -334,7 +334,7 @@ export function Step2Details() {
       <div className="pt-2 flex items-center justify-end">
         <button
           type="submit"
-          className="w-full sm:w-auto px-9 py-3.5 rounded-full bg-[#D96B27] hover:bg-[#BE591B] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+          className="w-full sm:w-auto px-9 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
         >
           Continue
         </button>

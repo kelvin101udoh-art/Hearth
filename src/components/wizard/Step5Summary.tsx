@@ -35,11 +35,11 @@ export function Step5Summary() {
   if (isGenerating) {
     return (
       <div className="py-10 text-center space-y-6">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#11382C]/10 text-[#11382C]">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#1D1D1D]/10 text-[#1D1D1D]">
           <Loader2 className="w-7 h-7 animate-spin" />
         </div>
         <div className="space-y-1.5">
-          <h2 className="text-xl font-semibold text-[#11382C]">
+          <h2 className="text-xl font-semibold text-[#1D1D1D]">
             Building your quote for {answers.businessName || "Willow Bakery"}...
           </h2>
           <p className="text-sm text-[#5C6963]">
@@ -58,9 +58,9 @@ export function Step5Summary() {
               className="flex items-center gap-2.5 text-sm text-[#16221D]"
             >
               {idx < 2 ? (
-                <CheckCircle2 className="w-4 h-4 text-[#11382C] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#1D1D1D] shrink-0" />
               ) : (
-                <Loader2 className="w-4 h-4 text-[#D96B27] animate-spin shrink-0" />
+                <Loader2 className="w-4 h-4 text-[#FF5C00] animate-spin shrink-0" />
               )}
               <span>{label}</span>
             </div>
@@ -73,11 +73,11 @@ export function Step5Summary() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#D96B27]">
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF5C00]">
           <CheckCircle2 className="w-3.5 h-3.5" />
           <span>Step 5 of 5 · Check Your Answers</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#11382C]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#1D1D1D]">
           Review your application
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -118,13 +118,13 @@ export function Step5Summary() {
         {/* Section 1: Business & Contact */}
         <section className="rounded-2xl border border-[#E6E1D6] bg-white overflow-hidden">
           <div className="flex items-center justify-between px-5 py-3.5 bg-[#FAF8F4] border-b border-[#E6E1D6]">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#11382C]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1D1D1D]">
               Business &amp; Contact Details
             </h2>
             <button
               type="button"
               onClick={() => setCurrentStep(2)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#11382C] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D1D1D] hover:underline"
             >
               <Pencil className="w-3 h-3" />
               <span>Edit</span>
@@ -167,13 +167,13 @@ export function Step5Summary() {
         {/* Section 2: Selected Cover */}
         <section className="rounded-2xl border border-[#E6E1D6] bg-white overflow-hidden">
           <div className="flex items-center justify-between px-5 py-3.5 bg-[#FAF8F4] border-b border-[#E6E1D6]">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#11382C]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1D1D1D]">
               Cover Selection
             </h2>
             <button
               type="button"
               onClick={() => setCurrentStep(3)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#11382C] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D1D1D] hover:underline"
             >
               <Pencil className="w-3 h-3" />
               <span>Edit</span>
@@ -194,7 +194,7 @@ export function Step5Summary() {
             </div>
             <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
               <dt className="text-[#5C6963]">Exclusion</dt>
-              <dd className="sm:col-span-2 font-medium text-[#D96B27]">
+              <dd className="sm:col-span-2 font-medium text-[#FF5C00]">
                 {COVER_DETAILS.exclusion} excluded
               </dd>
             </div>
@@ -204,13 +204,13 @@ export function Step5Summary() {
         {/* Section 3: Operations & Team */}
         <section className="rounded-2xl border border-[#E6E1D6] bg-white overflow-hidden">
           <div className="flex items-center justify-between px-5 py-3.5 bg-[#FAF8F4] border-b border-[#E6E1D6]">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#11382C]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1D1D1D]">
               Operations &amp; Team
             </h2>
             <button
               type="button"
               onClick={() => setCurrentStep(4)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#11382C] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D1D1D] hover:underline"
             >
               <Pencil className="w-3 h-3" />
               <span>Edit</span>
@@ -265,7 +265,7 @@ export function Step5Summary() {
           type="button"
           onClick={handleSubmit}
           disabled={isGenerating}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D96B27] hover:bg-[#BE591B] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
         >
           <span>Generate my quote</span>
           <ArrowRight className="w-4 h-4" />

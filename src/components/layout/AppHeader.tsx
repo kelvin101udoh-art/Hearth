@@ -9,15 +9,15 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-[#E5E3DC] print-hidden">
       {/* Subtle 3px brand signature bar */}
-      <div className="h-[3px] w-full bg-gradient-to-r from-[#11382C] via-[#11382C] to-[#D96B27]" />
+      <div className="h-[3px] w-full bg-[#FF5C00]" />
 
       <div className="max-w-[1440px] mx-auto px-6 sm:px-14 py-4 sm:py-5">
         <div className="grid grid-cols-2 md:grid-cols-3 items-center gap-4">
           <div className="justify-self-start">
             <Link
               href="/"
-              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2 rounded-lg inline-block"
-              aria-label="Hearth Business Insurance Home"
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2 rounded-lg inline-block"
+              aria-label="Corgi Business Insurance Home"
             >
               <BrandLogo />
             </Link>

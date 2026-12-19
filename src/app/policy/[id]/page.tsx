@@ -55,10 +55,10 @@ function PolicyConfirmationContent() {
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Confirmation Hero Banner */}
-      <div className="bg-[#11382C] text-white rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+      <div className="bg-[#1D1D1D] text-white rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
-            <CheckCircle2 className="w-4 h-4 text-[#D96B27]" />
+            <CheckCircle2 className="w-4 h-4 text-[#FF5C00]" />
             <span>Active Demo Policy</span>
           </div>
           <span className="text-xs font-mono text-white/80">
@@ -83,7 +83,7 @@ function PolicyConfirmationContent() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#11382C] hover:bg-[#FAF8F4] text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#1D1D1D] hover:bg-[#FAF8F4] text-sm font-semibold transition-colors"
           >
             <Printer className="w-4 h-4" />
             <span>Print certificate</span>
@@ -104,10 +104,10 @@ function PolicyConfirmationContent() {
         <div className="px-6 sm:px-8 py-5 bg-[#FAF8F4] border-b border-[#E6E1D6] flex items-center justify-between gap-4">
           <BrandLogo showTagline />
           <div className="text-right">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D96B27]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#FF5C00]">
               Certificate of Insurance
             </p>
-            <p className="text-sm font-mono font-semibold text-[#11382C] mt-0.5">
+            <p className="text-sm font-mono font-semibold text-[#1D1D1D] mt-0.5">
               {refCode}
             </p>
           </div>
@@ -132,7 +132,7 @@ function PolicyConfirmationContent() {
 
             <div className="space-y-3 text-sm">
               <div className="flex items-start gap-2.5">
-                <Calendar className="w-4 h-4 text-[#11382C] shrink-0 mt-0.5" />
+                <Calendar className="w-4 h-4 text-[#1D1D1D] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs text-[#5C6963]">Cover dates</p>
                   <p className="font-medium text-[#16221D]">
@@ -141,7 +141,7 @@ function PolicyConfirmationContent() {
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Users className="w-4 h-4 text-[#11382C] shrink-0 mt-0.5" />
+                <Users className="w-4 h-4 text-[#1D1D1D] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs text-[#5C6963]">Team covered</p>
                   <p className="font-medium text-[#16221D] tabular-nums">
@@ -154,7 +154,7 @@ function PolicyConfirmationContent() {
 
           {/* Cover Limits */}
           <div className="space-y-3 pb-6 border-b border-[#F1EDE4]">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#11382C]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D1D1D]">
               <ShieldCheck className="w-4 h-4" />
               <span>Agreed Cover</span>
             </div>
@@ -175,7 +175,7 @@ function PolicyConfirmationContent() {
                 </dd>
               </div>
             </dl>
-            <div className="flex items-center gap-2 text-xs text-[#D96B27] font-medium">
+            <div className="flex items-center gap-2 text-xs text-[#FF5C00] font-medium">
               <Info className="w-3.5 h-3.5 shrink-0" />
               <span>Exclusion: {COVER_DETAILS.exclusion} is not covered.</span>
             </div>
@@ -183,14 +183,14 @@ function PolicyConfirmationContent() {
 
           {/* Payment Receipt */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#11382C]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1D1D1D]">
               <Receipt className="w-4 h-4" />
               <span>Payment Receipt</span>
             </div>
             <dl className="divide-y divide-[#F1EDE4] text-sm">
               <div className="py-2.5 flex justify-between gap-2">
                 <dt className="text-[#5C6963]">Status</dt>
-                <dd className="font-semibold text-[#11382C]">Paid (Demo)</dd>
+                <dd className="font-semibold text-[#1D1D1D]">Paid (Demo)</dd>
               </div>
               <div className="py-2.5 flex justify-between gap-2">
                 <dt className="text-[#5C6963]">Amount paid today</dt>

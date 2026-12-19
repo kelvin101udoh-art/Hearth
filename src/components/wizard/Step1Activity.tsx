@@ -100,7 +100,7 @@ export function Step1Activity() {
     <form onSubmit={handleContinue} noValidate className="space-y-6">
       {/* Big, bold headline */}
       <div className="space-y-2">
-        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] text-[#11382C] leading-[1.1]">
+        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] text-[#1D1D1D] leading-[1.1]">
           Let&apos;s get you covered!
         </h1>
         <p className="text-base sm:text-lg font-medium text-[#16221D]">
@@ -120,29 +120,29 @@ export function Step1Activity() {
               type="button"
               onClick={() => handleIndustryClick(ind)}
               aria-pressed={isSelected}
-              className={`group relative flex flex-col items-center justify-center gap-3 px-4 py-6 min-h-[126px] rounded-2xl border-[1.5px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2 ${
+              className={`group relative flex flex-col items-center justify-center gap-3 px-4 py-6 min-h-[126px] rounded-2xl border-[1.5px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2 ${
                 isSelected
-                  ? "bg-[#11382C]/[0.05] border-[#11382C] ring-1 ring-[#11382C] shadow-md"
-                  : "bg-white border-[#CFCBC2] hover:border-[#11382C] hover:shadow-md"
+                  ? "bg-[#1D1D1D]/[0.05] border-[#1D1D1D] ring-1 ring-[#1D1D1D] shadow-md"
+                  : "bg-white border-[#CFCBC2] hover:border-[#1D1D1D] hover:shadow-md"
               }`}
             >
               {isSelected && (
-                <span className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-[#11382C] text-white flex items-center justify-center">
+                <span className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-[#1D1D1D] text-white flex items-center justify-center">
                   <Check className="w-3 h-3 stroke-[3]" />
                 </span>
               )}
               <div
                 className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
                   isSelected
-                    ? "bg-[#11382C] text-white"
-                    : "bg-[#FDF3EC] text-[#D96B27] group-hover:bg-[#11382C] group-hover:text-white"
+                    ? "bg-[#1D1D1D] text-white"
+                    : "bg-[#FFF3EC] text-[#FF5C00] group-hover:bg-[#1D1D1D] group-hover:text-white"
                 }`}
               >
                 <Icon className="w-7 h-7 stroke-[1.8]" />
               </div>
               <span
                 className={`text-[15px] font-bold text-center leading-snug ${
-                  isSelected ? "text-[#11382C]" : "text-[#16221D]"
+                  isSelected ? "text-[#1D1D1D]" : "text-[#16221D]"
                 }`}
               >
                 {ind.label}
@@ -178,10 +178,10 @@ export function Step1Activity() {
             }
             aria-invalid={!!error}
             aria-describedby={error ? "activity-error" : undefined}
-            className={`w-full pl-12 pr-11 py-3.5 rounded-xl bg-white border-[1.5px] text-base font-medium text-[#16221D] placeholder:text-[#8E9994] placeholder:font-normal shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${
+            className={`w-full pl-12 pr-11 py-3.5 rounded-xl bg-white border-[1.5px] text-base font-medium text-[#16221D] placeholder:text-[#8E9994] placeholder:font-normal shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
               error
                 ? "border-rose-500 focus:border-rose-500"
-                : "border-[#CFCBC2] focus:border-[#11382C]"
+                : "border-[#CFCBC2] focus:border-[#1D1D1D]"
             }`}
           />
           {answers.businessActivity && (
@@ -211,13 +211,13 @@ export function Step1Activity() {
       {/* Footer Row: Trust microcopy + Big Burnt Amber Pill CTA */}
       <div className="pt-1 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-sm text-[#5C6963]">
-          <ShieldCheck className="w-4 h-4 text-[#11382C] shrink-0" />
+          <ShieldCheck className="w-4 h-4 text-[#1D1D1D] shrink-0" />
           <span>No account required · Progress saved automatically.</span>
         </div>
 
         <button
           type="submit"
-          className="w-full sm:w-auto min-w-[200px] px-10 py-3.5 rounded-full bg-[#D96B27] hover:bg-[#BE591B] text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B27] focus-visible:ring-offset-2"
+          className="w-full sm:w-auto min-w-[200px] px-10 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2"
         >
           Continue
         </button>

@@ -77,11 +77,11 @@ export default function QuoteReviewPage() {
     <div className="space-y-6">
       {/* Page Title */}
       <div className="space-y-1.5">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#D96B27]">
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF5C00]">
           <FileText className="w-3.5 h-3.5" />
           <span>Your Tailored Quote</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#11382C]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#1D1D1D]">
           Business insurance for {answers.businessName || "Willow Bakery"}
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -93,11 +93,11 @@ export default function QuoteReviewPage() {
       {isRecalculating && (
         <div
           role="status"
-          className="p-5 rounded-2xl bg-white border border-[#11382C]/20 shadow-sm flex items-center gap-4"
+          className="p-5 rounded-2xl bg-white border border-[#1D1D1D]/20 shadow-sm flex items-center gap-4"
         >
-          <Loader2 className="w-6 h-6 text-[#11382C] animate-spin shrink-0" />
+          <Loader2 className="w-6 h-6 text-[#1D1D1D] animate-spin shrink-0" />
           <div>
-            <p className="text-sm font-semibold text-[#11382C]">
+            <p className="text-sm font-semibold text-[#1D1D1D]">
               Recalculating your monthly rate for {answers.employees} employees...
             </p>
             <p className="text-xs text-[#5C6963] mt-0.5">
@@ -143,13 +143,13 @@ export default function QuoteReviewPage() {
 
       {/* Price Updated Explanation Banner (+£17/mo) */}
       {priceDelta !== null && priceDelta > 0 && !isRecalculating && (
-        <div className="p-5 rounded-2xl bg-[#11382C]/[0.05] border border-[#11382C]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-2xl bg-[#1D1D1D]/[0.05] border border-[#1D1D1D]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-xl bg-[#11382C] text-white shrink-0">
+            <div className="p-2 rounded-xl bg-[#1D1D1D] text-white shrink-0">
               <TrendingUp className="w-4 h-4" />
             </div>
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-[#11382C]">
+              <p className="text-sm font-semibold text-[#1D1D1D]">
                 Quote updated to £{currentPrice}/month (+£{priceDelta}/month)
               </p>
               <p className="text-xs text-[#5C6963] leading-relaxed">
@@ -175,7 +175,7 @@ export default function QuoteReviewPage() {
           {/* 1. Cover Breakdown Card */}
           <section className="bg-white rounded-3xl border border-[#E6E1D6] p-6 space-y-5 shadow-xs">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#11382C]">
+              <h2 className="text-base font-semibold text-[#1D1D1D]">
                 What&apos;s covered
               </h2>
               <span className="text-xs font-medium text-[#5C6963]">
@@ -186,7 +186,7 @@ export default function QuoteReviewPage() {
             <div className="divide-y divide-[#F1EDE4]">
               <div className="pb-4 flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <Shield className="w-5 h-5 text-[#11382C] shrink-0 mt-0.5" />
+                  <Shield className="w-5 h-5 text-[#1D1D1D] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-semibold text-[#16221D]">
                       Public Liability
@@ -196,14 +196,14 @@ export default function QuoteReviewPage() {
                     </p>
                   </div>
                 </div>
-                <span className="text-sm font-semibold text-[#11382C] shrink-0 tabular-nums">
+                <span className="text-sm font-semibold text-[#1D1D1D] shrink-0 tabular-nums">
                   {COVER_DETAILS.publicLiabilityLimit}
                 </span>
               </div>
 
               <div className="py-4 flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <Wrench className="w-5 h-5 text-[#11382C] shrink-0 mt-0.5" />
+                  <Wrench className="w-5 h-5 text-[#1D1D1D] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-sm font-semibold text-[#16221D]">
                       Business Equipment
@@ -216,15 +216,15 @@ export default function QuoteReviewPage() {
                     </p>
                   </div>
                 </div>
-                <span className="text-sm font-semibold text-[#11382C] shrink-0 tabular-nums">
+                <span className="text-sm font-semibold text-[#1D1D1D] shrink-0 tabular-nums">
                   {COVER_DETAILS.businessEquipmentLimit}
                 </span>
               </div>
             </div>
 
             {/* Exclusion Note */}
-            <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#FDF3EC] border border-[#D96B27]/25">
-              <Info className="w-4 h-4 text-[#D96B27] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#FFF3EC] border border-[#FF5C00]/25">
+              <Info className="w-4 h-4 text-[#FF5C00] shrink-0 mt-0.5" />
               <div className="text-xs space-y-0.5">
                 <p className="font-semibold text-[#16221D]">
                   Exclusion: {COVER_DETAILS.exclusion}
@@ -240,7 +240,7 @@ export default function QuoteReviewPage() {
           <section className="bg-white rounded-3xl border border-[#E6E1D6] p-6 space-y-4 shadow-xs">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-base font-semibold text-[#11382C]">
+                <h2 className="text-base font-semibold text-[#1D1D1D]">
                   Your saved answers
                 </h2>
                 <p className="text-xs text-[#5C6963]">
@@ -251,7 +251,7 @@ export default function QuoteReviewPage() {
                 type="button"
                 onClick={() => setEditOpen(true)}
                 disabled={isRecalculating}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#11382C]/25 bg-[#11382C]/[0.04] hover:bg-[#11382C]/[0.08] text-xs font-semibold text-[#11382C] transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#1D1D1D]/25 bg-[#1D1D1D]/[0.04] hover:bg-[#1D1D1D]/[0.08] text-xs font-semibold text-[#1D1D1D] transition-colors shrink-0"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 <span>Edit employees</span>
@@ -267,7 +267,7 @@ export default function QuoteReviewPage() {
               </div>
               <div>
                 <dt className="text-xs text-[#5C6963]">Employees</dt>
-                <dd className="font-semibold text-[#11382C] mt-0.5 tabular-nums flex items-center gap-2">
+                <dd className="font-semibold text-[#1D1D1D] mt-0.5 tabular-nums flex items-center gap-2">
                   <span>{answers.employees ?? 2} employees</span>
                   {isRecalcFailed && (
                     <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">
@@ -293,8 +293,8 @@ export default function QuoteReviewPage() {
 
           {/* 3. Policy Dates, Payment Schedule & Explicit Acceptance Gate */}
           <section className="bg-white rounded-3xl border border-[#E6E1D6] p-6 space-y-5 shadow-xs">
-            <div className="flex items-center gap-2 text-base font-semibold text-[#11382C]">
-              <Calendar className="w-4 h-4 text-[#D96B27]" />
+            <div className="flex items-center gap-2 text-base font-semibold text-[#1D1D1D]">
+              <Calendar className="w-4 h-4 text-[#FF5C00]" />
               <h2>Policy dates &amp; payment schedule</h2>
             </div>
 
@@ -322,7 +322,7 @@ export default function QuoteReviewPage() {
                 isRecalcFailed
                   ? "border-[#E6E1D6] bg-[#FAF8F4] opacity-60 cursor-not-allowed"
                   : isAccepted
-                  ? "border-[#11382C] bg-[#11382C]/[0.03]"
+                  ? "border-[#1D1D1D] bg-[#1D1D1D]/[0.03]"
                   : "border-[#E6E1D6] hover:border-[#CFC8BA] bg-white"
               }`}
             >
@@ -331,7 +331,7 @@ export default function QuoteReviewPage() {
                 checked={isAccepted}
                 disabled={isRecalcFailed || isRecalculating}
                 onChange={(e) => setAccepted(e.target.checked)}
-                className="mt-1 w-4 h-4 rounded accent-[#11382C] cursor-pointer disabled:cursor-not-allowed"
+                className="mt-1 w-4 h-4 rounded accent-[#1D1D1D] cursor-pointer disabled:cursor-not-allowed"
               />
               <span className="text-sm text-[#16221D] leading-relaxed">
                 I confirm my business details ({answers.employees ?? 2} employees) are accurate and I accept this{" "}
@@ -348,11 +348,11 @@ export default function QuoteReviewPage() {
         <aside className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
           <div className="bg-white rounded-3xl border border-[#E6E1D6] p-5 shadow-sm space-y-5">
             {/* Dark Mini-Certificate Preview Card (ERGO NEXT inspired) */}
-            <div className="rounded-2xl bg-[#11382C] text-white p-5 relative overflow-hidden">
+            <div className="rounded-2xl bg-[#1D1D1D] text-white p-5 relative overflow-hidden">
               <div className="flex items-center justify-between">
                 <BrandLogo variant="light" />
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold uppercase tracking-wider">
-                  <CheckCircle2 className="w-3 h-3 text-[#D96B27]" />
+                  <CheckCircle2 className="w-3 h-3 text-[#FF5C00]" />
                   <span>Verified Quote</span>
                 </span>
               </div>
@@ -373,7 +373,7 @@ export default function QuoteReviewPage() {
                 <button
                   type="button"
                   onClick={() => setCertOpen(true)}
-                  className="font-semibold text-white underline underline-offset-4 hover:text-[#FDF3EC] transition-colors"
+                  className="font-semibold text-white underline underline-offset-4 hover:text-[#FFF3EC] transition-colors"
                 >
                   Preview certificate
                 </button>
@@ -396,7 +396,7 @@ export default function QuoteReviewPage() {
                     className={`text-3xl font-semibold tracking-tight tabular-nums ${
                       isRecalcFailed
                         ? "text-[#8E9994] line-through"
-                        : "text-[#11382C]"
+                        : "text-[#1D1D1D]"
                     }`}
                   >
                     £{currentPrice}
@@ -425,7 +425,7 @@ export default function QuoteReviewPage() {
                 type="button"
                 disabled={!canProceedToCheckout}
                 onClick={() => router.push("/checkout")}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#D96B27] hover:bg-[#BE591B] disabled:bg-[#D5D0C5] disabled:text-[#6E7873] disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] disabled:bg-[#D5D0C5] disabled:text-[#6E7873] disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
               >
                 <span>Continue to checkout</span>
                 <ArrowRight className="w-4 h-4" />

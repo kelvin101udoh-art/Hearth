@@ -62,13 +62,13 @@ export function EditEmployeesModal({ isOpen, onClose }: EditEmployeesModalProps)
         {/* Header */}
         <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-[#E6E1D6]">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#D96B27]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF5C00]">
               <Users className="w-3.5 h-3.5" />
               <span>Edit Saved Answers</span>
             </div>
             <h2
               id="edit-employees-title"
-              className="text-xl font-semibold text-[#11382C]"
+              className="text-xl font-semibold text-[#1D1D1D]"
             >
               Update employee count
             </h2>
@@ -128,10 +128,10 @@ export function EditEmployeesModal({ isOpen, onClose }: EditEmployeesModalProps)
                 autoFocus
                 aria-invalid={!!error}
                 aria-describedby={error ? "modal-employees-error" : undefined}
-                className={`w-full px-4 py-3 rounded-xl bg-white border text-base font-medium text-[#16221D] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#11382C]/20 ${
+                className={`w-full px-4 py-3 rounded-xl bg-white border text-base font-medium text-[#16221D] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 ${
                   error
                     ? "border-rose-500 focus:border-rose-500"
-                    : "border-[#D9D3C7] focus:border-[#11382C]"
+                    : "border-[#D9D3C7] focus:border-[#1D1D1D]"
                 }`}
               />
               {error ? (
@@ -150,8 +150,8 @@ export function EditEmployeesModal({ isOpen, onClose }: EditEmployeesModalProps)
               )}
             </div>
 
-            <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#11382C]/[0.04] border border-[#11382C]/10 text-xs text-[#5C6963]">
-              <Info className="w-4 h-4 text-[#11382C] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#1D1D1D]/[0.04] border border-[#1D1D1D]/10 text-xs text-[#5C6963]">
+              <Info className="w-4 h-4 text-[#1D1D1D] shrink-0 mt-0.5" />
               <span>
                 Saving a new employee count will recalculate your monthly price and require fresh quote acceptance before checkout.
               </span>
@@ -169,7 +169,7 @@ export function EditEmployeesModal({ isOpen, onClose }: EditEmployeesModalProps)
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#11382C] hover:bg-[#0B261E] text-white text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+              className="px-5 py-2.5 rounded-xl bg-[#1D1D1D] hover:bg-[#111111] text-white text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
             >
               Save &amp; recalculate
             </button>

@@ -35,7 +35,7 @@ export function TrialControls() {
         <div className="w-80 bg-[#16221D] text-white rounded-2xl shadow-2xl border border-white/10 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-[#D96B27]" />
+              <SlidersHorizontal className="w-4 h-4 text-[#FF5C00]" />
               <span className="text-xs font-semibold uppercase tracking-wider">
                 Trial Controls (QA)
               </span>
@@ -54,7 +54,7 @@ export function TrialControls() {
             {/* Failure Simulation Toggles */}
             <div className="space-y-2">
               <div className="flex items-center gap-1.5 text-[11px] font-medium text-white/60 uppercase tracking-wider">
-                <AlertTriangle className="w-3.5 h-3.5 text-[#D96B27]" />
+                <AlertTriangle className="w-3.5 h-3.5 text-[#FF5C00]" />
                 <span>Simulate Failure States</span>
               </div>
 
@@ -82,7 +82,7 @@ export function TrialControls() {
                     onClick={() => toggleQaFlag(item.key)}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-lg border transition-colors text-left ${
                       active
-                        ? "bg-[#D96B27]/20 border-[#D96B27] text-white"
+                        ? "bg-[#FF5C00]/20 border-[#FF5C00] text-white"
                         : "bg-white/5 border-white/10 text-white/80 hover:bg-white/10"
                     }`}
                   >
@@ -90,7 +90,7 @@ export function TrialControls() {
                     <span
                       className={`px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase ${
                         active
-                          ? "bg-[#D96B27] text-white"
+                          ? "bg-[#FF5C00] text-white"
                           : "bg-white/10 text-white/60"
                       }`}
                     >
@@ -112,7 +112,7 @@ export function TrialControls() {
                   onClick={autofillWillowBakery}
                   className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-medium transition-colors"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#D96B27]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#FF5C00]" />
                   <span>Fill Bakery</span>
                 </button>
                 <button
@@ -120,7 +120,7 @@ export function TrialControls() {
                   onClick={prefillTestCard}
                   className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-medium transition-colors"
                 >
-                  <CreditCard className="w-3.5 h-3.5 text-[#D96B27]" />
+                  <CreditCard className="w-3.5 h-3.5 text-[#FF5C00]" />
                   <span>Fill Card</span>
                 </button>
               </div>
@@ -139,12 +139,12 @@ export function TrialControls() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#16221D] text-white text-xs font-medium shadow-lg hover:bg-[#11382C] border border-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B27] focus-visible:ring-offset-2"
+          className="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#16221D] text-white text-xs font-medium shadow-lg hover:bg-[#1D1D1D] border border-white/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2"
         >
-          <SlidersHorizontal className="w-3.5 h-3.5 text-[#D96B27]" />
+          <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF5C00]" />
           <span>Trial Controls</span>
           {activeFailuresCount > 0 && (
-            <span className="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#D96B27] text-white tabular-nums">
+            <span className="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#FF5C00] text-white tabular-nums">
               {activeFailuresCount}
             </span>
           )}

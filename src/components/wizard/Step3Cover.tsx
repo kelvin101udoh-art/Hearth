@@ -43,11 +43,11 @@ export function Step3Cover() {
   return (
     <form onSubmit={handleContinue} noValidate className="space-y-6">
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#D96B27]">
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF5C00]">
           <Shield className="w-3.5 h-3.5" />
           <span>Step 3 of 5 · Choose Your Cover</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#11382C]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#1D1D1D]">
           Core protection for {answers.businessName || "your bakery"}
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -64,9 +64,9 @@ export function Step3Cover() {
             setError(null);
           }}
           aria-pressed={answers.coverPublicLiability}
-          className={`w-full text-left p-5 rounded-2xl border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2 ${
+          className={`w-full text-left p-5 rounded-2xl border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2 ${
             answers.coverPublicLiability
-              ? "border-[#11382C] bg-white shadow-sm"
+              ? "border-[#1D1D1D] bg-white shadow-sm"
               : "border-[#E6E1D6] bg-white/70 hover:border-[#CFC8BA]"
           }`}
         >
@@ -75,7 +75,7 @@ export function Step3Cover() {
               <div
                 className={`p-2.5 rounded-xl shrink-0 ${
                   answers.coverPublicLiability
-                    ? "bg-[#11382C] text-white"
+                    ? "bg-[#1D1D1D] text-white"
                     : "bg-[#FAF8F4] text-[#5C6963]"
                 }`}
               >
@@ -86,7 +86,7 @@ export function Step3Cover() {
                   <h2 className="text-base font-semibold text-[#16221D]">
                     Public Liability
                   </h2>
-                  <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-[#11382C]/10 text-[#11382C]">
+                  <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-[#1D1D1D]/10 text-[#1D1D1D]">
                     {COVER_DETAILS.publicLiabilityLimit}
                   </span>
                 </div>
@@ -99,7 +99,7 @@ export function Step3Cover() {
             <div
               className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 border transition-colors ${
                 answers.coverPublicLiability
-                  ? "bg-[#11382C] border-[#11382C] text-white"
+                  ? "bg-[#1D1D1D] border-[#1D1D1D] text-white"
                   : "border-[#CFC8BA] bg-white"
               }`}
             >
@@ -116,9 +116,9 @@ export function Step3Cover() {
             setError(null);
           }}
           aria-pressed={answers.coverBusinessEquipment}
-          className={`w-full text-left p-5 rounded-2xl border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2 ${
+          className={`w-full text-left p-5 rounded-2xl border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2 ${
             answers.coverBusinessEquipment
-              ? "border-[#11382C] bg-white shadow-sm"
+              ? "border-[#1D1D1D] bg-white shadow-sm"
               : "border-[#E6E1D6] bg-white/70 hover:border-[#CFC8BA]"
           }`}
         >
@@ -127,7 +127,7 @@ export function Step3Cover() {
               <div
                 className={`p-2.5 rounded-xl shrink-0 ${
                   answers.coverBusinessEquipment
-                    ? "bg-[#11382C] text-white"
+                    ? "bg-[#1D1D1D] text-white"
                     : "bg-[#FAF8F4] text-[#5C6963]"
                 }`}
               >
@@ -138,7 +138,7 @@ export function Step3Cover() {
                   <h2 className="text-base font-semibold text-[#16221D]">
                     Business Equipment
                   </h2>
-                  <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-[#11382C]/10 text-[#11382C]">
+                  <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-[#1D1D1D]/10 text-[#1D1D1D]">
                     {COVER_DETAILS.businessEquipmentLimit} cover
                   </span>
                 </div>
@@ -154,7 +154,7 @@ export function Step3Cover() {
             <div
               className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 border transition-colors ${
                 answers.coverBusinessEquipment
-                  ? "bg-[#11382C] border-[#11382C] text-white"
+                  ? "bg-[#1D1D1D] border-[#1D1D1D] text-white"
                   : "border-[#CFC8BA] bg-white"
               }`}
             >
@@ -164,8 +164,8 @@ export function Step3Cover() {
         </button>
 
         {/* Transparent Exclusion Callout */}
-        <div className="flex items-start gap-3 p-4 rounded-xl bg-[#FDF3EC] border border-[#D96B27]/25 text-sm">
-          <Info className="w-4 h-4 text-[#D96B27] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 p-4 rounded-xl bg-[#FFF3EC] border border-[#FF5C00]/25 text-sm">
+          <Info className="w-4 h-4 text-[#FF5C00] shrink-0 mt-0.5" />
           <div className="space-y-0.5">
             <p className="font-semibold text-[#16221D]">
               Important exclusion: {COVER_DETAILS.exclusion} is not covered
@@ -199,7 +199,7 @@ export function Step3Cover() {
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D96B27] hover:bg-[#BE591B] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
         >
           <span>Continue</span>
           <ArrowRight className="w-4 h-4" />

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hearth — Business Insurance Quote",
+  title: "Corgi — Business Insurance Quote",
   description:
     "Clear, tailored business insurance for independent shops and bakeries.",
 };
