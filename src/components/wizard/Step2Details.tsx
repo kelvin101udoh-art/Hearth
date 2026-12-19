@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft,
   AlertCircle,
   Search,
   MapPin,
   ShieldCheck,
   Pencil,
   ChevronRight,
+  Building2,
 } from "lucide-react";
 import { useHearthStore } from "@/lib/store";
 import { step2Schema } from "@/lib/schema";
@@ -21,17 +21,86 @@ type FieldErrors = Partial<
   >
 >;
 
+interface BusinessDirectoryEntry {
+  id: string;
+  businessName: string;
+  businessAddress: string;
+  premises: string;
+  city: string;
+}
+
+const UK_BUSINESS_DIRECTORY: BusinessDirectoryEntry[] = [
+  {
+    id: "willow-bakery",
+    businessName: WILLOW_BAKERY_FIXTURE.businessName,
+    businessAddress: WILLOW_BAKERY_FIXTURE.businessAddress,
+    premises: WILLOW_BAKERY_FIXTURE.premises,
+    city: "Bristol, UK",
+  },
+  {
+    id: "hart-flour",
+    businessName: "Hart & Flour Bakehouse",
+    businessAddress: "18 North Street, Bedminster, Bristol, BS3 1HW",
+    premises: "One leased bakery with ovens and counter display on site",
+    city: "Bristol, UK",
+  },
+  {
+    id: "clifton-roastery",
+    businessName: "Clifton Corner Coffee & Cakes",
+    businessAddress: "42 Regent Street, Clifton, Bristol, BS8 4HG",
+    premises: "Leased café unit with indoor seating and espresso machinery",
+    city: "Bristol, UK",
+  },
+  {
+    id: "meadow-patisserie",
+    businessName: "Meadow Patisserie Ltd",
+    businessAddress: "9 Gloucester Road, Bishopston, Bristol, BS7 8AA",
+    premises: "High-street patisserie with cold storage and kitchen equipment",
+    city: "Bristol, UK",
+  },
+  {
+    id: "oakwood-deli",
+    businessName: "Oakwood Artisan Deli",
+    businessAddress: "105 Whiteladies Road, Bristol, BS8 2PB",
+    premises: "Leased retail shop with chilled counters and prep kitchen",
+    city: "Bristol, UK",
+  },
+];
+
 export function Step2Details() {
   const answers = useHearthStore((s) => s.answers);
   const updateAnswers = useHearthStore((s) => s.updateAnswers);
   const setCurrentStep = useHearthStore((s) => s.setCurrentStep);
 
+  const comboboxRef = useRef<HTMLDivElement>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [verifiedMatch, setVerifiedMatch] = useState(
-    answers.businessName === WILLOW_BAKERY_FIXTURE.businessName &&
-      answers.businessAddress === WILLOW_BAKERY_FIXTURE.businessAddress
+  const [verifiedEntry, setVerifiedEntry] = useState<BusinessDirectoryEntry | null>(
+    () =>
+      UK_BUSINESS_DIRECTORY.find(
+        (b) =>
+          b.businessName === answers.businessName &&
+          b.businessAddress === answers.businessAddress
+      ) ?? null
   );
+
+  // Close dropdown on outside click or Escape key
+  useEffect(() => {
+    const handlePointerDown = (e: MouseEvent) => {
+      if (comboboxRef.current && !comboboxRef.current.contains(e.target as Node)) {
+        setShowSuggestions(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowSuggestions(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   const clearFieldError = (field: keyof FieldErrors) => {
     if (errors[field]) {
@@ -39,15 +108,20 @@ export function Step2Details() {
     }
   };
 
-  const handleSelectWillowMatch = () => {
+  const handleSelectDirectoryMatch = (entry: BusinessDirectoryEntry) => {
     updateAnswers({
-      businessName: WILLOW_BAKERY_FIXTURE.businessName,
-      businessAddress: WILLOW_BAKERY_FIXTURE.businessAddress,
-      premises: WILLOW_BAKERY_FIXTURE.premises,
+      businessName: entry.businessName,
+      businessAddress: entry.businessAddress,
+      premises: entry.premises,
     });
-    setVerifiedMatch(true);
+    setVerifiedEntry(entry);
     setShowSuggestions(false);
-    setErrors({});
+    setErrors((prev) => ({
+      ...prev,
+      businessName: undefined,
+      businessAddress: undefined,
+      premises: undefined,
+    }));
   };
 
   const handleContinue = (e: React.FormEvent) => {
@@ -77,13 +151,18 @@ export function Step2Details() {
   };
 
   const hasErrors = Object.values(errors).some(Boolean);
-  const queryMatchesWillow =
-    answers.businessName.trim().length >= 2 &&
-    "willow bakery".includes(answers.businessName.trim().toLowerCase());
+  const query = answers.businessName.trim().toLowerCase();
+  const filteredBusinesses = query
+    ? UK_BUSINESS_DIRECTORY.filter(
+        (b) =>
+          b.businessName.toLowerCase().includes(query) ||
+          b.businessAddress.toLowerCase().includes(query)
+      )
+    : UK_BUSINESS_DIRECTORY;
 
   return (
     <form onSubmit={handleContinue} noValidate className="space-y-6">
-      {/* Header with ERGO NEXT-style hanging back arrow */}
+      {/* Header with wide hanging back arrow */}
       <div className="relative space-y-2">
         <button
           type="button"
@@ -117,7 +196,7 @@ export function Step2Details() {
       </div>
 
       {/* Business Name Search Combobox */}
-      <div className="space-y-2 relative">
+      <div ref={comboboxRef} className="space-y-2 relative">
         <label htmlFor="businessName" className="block text-base font-semibold text-[#1D1D1D]">
           Business name
         </label>
@@ -126,11 +205,15 @@ export function Step2Details() {
           <input
             id="businessName"
             type="text"
+            role="combobox"
+            aria-expanded={showSuggestions}
+            aria-autocomplete="list"
+            autoComplete="off"
             value={answers.businessName}
             onFocus={() => setShowSuggestions(true)}
             onChange={(e) => {
               updateAnswers({ businessName: e.target.value });
-              setVerifiedMatch(false);
+              setVerifiedEntry(null);
               setShowSuggestions(true);
               clearFieldError("businessName");
             }}
@@ -149,43 +232,68 @@ export function Step2Details() {
           </p>
         )}
 
-        {/* Autocomplete Dropdown */}
-        {showSuggestions && queryMatchesWillow && !verifiedMatch && (
-          <div className="absolute z-20 left-0 right-0 mt-1.5 bg-white rounded-2xl border border-[#DDD7CB] shadow-xl overflow-hidden divide-y divide-[#F1EDE4]">
-            <button
-              type="button"
-              onClick={() => setShowSuggestions(false)}
-              className="w-full flex items-center gap-2.5 px-4 py-3.5 text-left text-sm text-[#5C6963] hover:bg-[#F8F7F4]"
-            >
-              <Pencil className="w-4 h-4 shrink-0" />
-              <span>
-                <strong className="text-[#1D1D1D]">{answers.businessName}</strong> — Enter address manually
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={handleSelectWillowMatch}
-              className="w-full flex items-center justify-between gap-3 px-4 py-4 text-left hover:bg-[#F8F7F4] transition-colors"
-            >
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#FF5C00] shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-base font-bold text-[#1D1D1D]">
-                    {WILLOW_BAKERY_FIXTURE.businessName}
-                  </p>
-                  <p className="text-sm text-[#5C6963]">
-                    {WILLOW_BAKERY_FIXTURE.businessAddress}
-                  </p>
+        {/* Live Directory Dropdown + Manual Fallback */}
+        {showSuggestions && (
+          <div
+            role="listbox"
+            className="absolute z-20 left-0 right-0 mt-1.5 bg-white rounded-2xl border border-[#DDD7CB] shadow-xl overflow-hidden divide-y divide-[#F1EDE4]"
+          >
+            {/* Pinned manual entry escape hatch when user has typed */}
+            {answers.businessName.trim().length > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowSuggestions(false)}
+                className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-sm text-[#5C6963] bg-[#FAF9F6] hover:bg-[#F3F1EC] transition-colors"
+              >
+                <Pencil className="w-4 h-4 text-[#FF5C00] shrink-0" />
+                <span>
+                  Use <strong className="text-[#1D1D1D]">&ldquo;{answers.businessName.trim()}&rdquo;</strong> — enter details manually
+                </span>
+              </button>
+            )}
+
+            {/* Matching businesses */}
+            {filteredBusinesses.length > 0 ? (
+              <div className="max-h-64 overflow-y-auto divide-y divide-[#F1EDE4]">
+                <div className="px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-[#8E9994] bg-white">
+                  {query ? "Matching UK businesses" : "Registered UK businesses"}
                 </div>
+                {filteredBusinesses.map((entry) => (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    role="option"
+                    aria-selected={verifiedEntry?.id === entry.id}
+                    onClick={() => handleSelectDirectoryMatch(entry)}
+                    className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-[#F8F7F4] transition-colors"
+                  >
+                    <div className="flex items-start gap-3">
+                      <MapPin className="w-4 h-4 text-[#FF5C00] shrink-0 mt-1" />
+                      <div>
+                        <p className="text-sm font-bold text-[#1D1D1D]">
+                          {entry.businessName}
+                        </p>
+                        <p className="text-xs text-[#5C6963]">
+                          {entry.businessAddress}
+                        </p>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-[#8E9994] shrink-0" />
+                  </button>
+                ))}
               </div>
-              <ChevronRight className="w-5 h-5 text-[#5C6963] shrink-0" />
-            </button>
+            ) : (
+              <div className="px-4 py-4 flex items-center gap-3 text-sm text-[#5C6963]">
+                <Building2 className="w-4 h-4 text-[#8E9994] shrink-0" />
+                <span>No directory match found — keep typing and fill in your address below.</span>
+              </div>
+            )}
           </div>
         )}
       </div>
 
       {/* "We found it!" Custom SVG Map Confirmation Card */}
-      {verifiedMatch && (
+      {verifiedEntry && (
         <div className="rounded-2xl bg-white border-[1.5px] border-[#DDD7CB] shadow-sm overflow-hidden">
           <div className="relative h-32 bg-[#ECE8DF] overflow-hidden">
             <svg viewBox="0 0 600 160" className="w-full h-full object-cover" aria-hidden="true">
@@ -210,7 +318,7 @@ export function Step2Details() {
             </div>
             <div className="hidden sm:flex items-center gap-1.5 text-sm text-[#1D1D1D] font-semibold">
               <ShieldCheck className="w-4 h-4 text-[#FF5C00]" />
-              <span>Bristol, UK verified</span>
+              <span>{verifiedEntry.city} verified</span>
             </div>
           </div>
         </div>
