@@ -89,9 +89,24 @@ export function Step2Details() {
           type="button"
           onClick={() => setCurrentStep(1)}
           aria-label="Back to business activity"
-          className="mb-2 md:mb-0 md:absolute md:-left-14 md:top-1.5 inline-flex items-center justify-center w-10 h-10 rounded-full text-[#1D1D1D] hover:bg-black/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D]"
+          className="mb-2 md:mb-0 md:absolute md:-left-16 md:top-1 inline-flex items-center justify-center w-12 h-11 rounded-full text-[#1D1D1D] hover:bg-black/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D]"
         >
-          <ArrowLeft className="w-6 h-6 stroke-[2]" />
+          <svg
+            width="34"
+            height="24"
+            viewBox="0 0 34 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M32 12H3M3 12L11.5 3.5M3 12L11.5 20.5"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
         <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] text-[#1D1D1D] leading-[1.1]">
           Now, let&apos;s find your business.
