@@ -168,7 +168,12 @@ export function Step1Activity() {
             type="text"
             value={answers.businessActivity}
             onChange={(e) => {
-              updateAnswers({ businessActivity: e.target.value });
+              const val = e.target.value;
+              updateAnswers({ businessActivity: val });
+              const matched = INDUSTRIES.find(
+                (i) => i.id !== "more" && i.defaultActivity.toLowerCase() === val.trim().toLowerCase()
+              );
+              setSelectedIndustry(val.trim() ? (matched ? matched.id : "more") : null);
               if (error) setError(null);
             }}
             placeholder={
@@ -187,7 +192,7 @@ export function Step1Activity() {
           {answers.businessActivity && (
             <button
               type="button"
-              onClick={() => updateAnswers({ businessActivity: "" })}
+              onClick={() => { updateAnswers({ businessActivity: "" }); setSelectedIndustry(null); }}
               aria-label="Clear activity"
               className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#5C6963] hover:text-[#16221D] hover:bg-[#F8F7F4]"
             >
