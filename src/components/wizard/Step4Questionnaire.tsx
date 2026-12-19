@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { AlertCircle, ShieldCheck } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { AlertCircle, Calendar, ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
 import { useHearthStore } from "@/lib/store";
 import { step4Schema } from "@/lib/schema";
 
@@ -23,6 +23,38 @@ const PUBLIC_LIABILITY_LIMITS = [
   { value: "5000000", label: "£5,000,000", note: "High footfall" },
 ];
 
+const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function getTodayIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function parseIsoDate(iso: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return null;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function formatDisplayDate(iso: string, todayIso: string): string {
+  const parsed = parseIsoDate(iso);
+  if (!parsed) return "Select start date";
+  const formatted = parsed.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  return iso === todayIso ? `Today, ${formatted}` : formatted;
+}
+
 export function Step4Questionnaire() {
   const answers = useHearthStore((s) => s.answers);
   const updateAnswers = useHearthStore((s) => s.updateAnswers);
@@ -35,6 +67,45 @@ export function Step4Questionnaire() {
   const [claimCount, setClaimCount] = useState<"1" | "2" | "3+">("1");
   const [claimValue, setClaimValue] = useState("");
   const [claimClosed, setClaimClosed] = useState<"yes" | "no">("yes");
+
+  // Custom enterprise date picker state
+  const todayIso = getTodayIso();
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const calendarRef = useRef<HTMLDivElement>(null);
+
+  const initialDate = parseIsoDate(answers.coverStartDate) ?? new Date();
+  const [viewYear, setViewYear] = useState(initialDate.getFullYear());
+  const [viewMonth, setViewMonth] = useState(initialDate.getMonth());
+
+  // Ensure Cover start date defaults to Today if empty or in the past
+  useEffect(() => {
+    if (!answers.coverStartDate || answers.coverStartDate < todayIso) {
+      updateAnswers({ coverStartDate: todayIso });
+      const todayDate = parseIsoDate(todayIso);
+      if (todayDate) {
+        setViewYear(todayDate.getFullYear());
+        setViewMonth(todayDate.getMonth());
+      }
+    }
+  }, [answers.coverStartDate, todayIso, updateAnswers]);
+
+  // Close calendar on outside click or Escape
+  useEffect(() => {
+    const handlePointerDown = (e: MouseEvent) => {
+      if (calendarRef.current && !calendarRef.current.contains(e.target as Node)) {
+        setCalendarOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setCalendarOpen(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   const clearFieldError = (field: keyof FieldErrors) => {
     if (errors[field]) {
@@ -53,7 +124,7 @@ export function Step4Questionnaire() {
       equipmentCoverAmount: answers.coverBusinessEquipment
         ? answers.equipmentCoverAmount
         : "15000",
-      coverStartDate: answers.coverStartDate,
+      coverStartDate: answers.coverStartDate || todayIso,
     });
 
     if (!result.success) {
@@ -72,6 +143,45 @@ export function Step4Questionnaire() {
     updateAnswers({ employees: parsedEmployees });
     setErrors({});
     setCurrentStep(5);
+  };
+
+  // Build calendar grid (Monday-first)
+  const firstOfMonth = new Date(viewYear, viewMonth, 1);
+  const startOffset = (firstOfMonth.getDay() + 6) % 7;
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const calendarCells: Array<number | null> = [
+    ...Array(startOffset).fill(null),
+    ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
+  ];
+
+  const todayDateObj = parseIsoDate(todayIso)!;
+  const canGoPrevMonth =
+    viewYear > todayDateObj.getFullYear() ||
+    (viewYear === todayDateObj.getFullYear() && viewMonth > todayDateObj.getMonth());
+
+  const handlePrevMonth = () => {
+    if (!canGoPrevMonth) return;
+    if (viewMonth === 0) {
+      setViewYear((y) => y - 1);
+      setViewMonth(11);
+    } else {
+      setViewMonth((m) => m - 1);
+    }
+  };
+
+  const handleNextMonth = () => {
+    if (viewMonth === 11) {
+      setViewYear((y) => y + 1);
+      setViewMonth(0);
+    } else {
+      setViewMonth((m) => m + 1);
+    }
+  };
+
+  const selectDateIso = (iso: string) => {
+    updateAnswers({ coverStartDate: iso });
+    clearFieldError("coverStartDate");
+    setCalendarOpen(false);
   };
 
   const hasErrors = Object.values(errors).some(Boolean);
@@ -371,7 +481,7 @@ export function Step4Questionnaire() {
           </div>
         )}
 
-        {/* Equipment cover amount (conditional) & Cover start date */}
+        {/* Equipment cover amount (conditional) & Custom Enterprise Cover Start Date */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {answers.coverBusinessEquipment && (
             <div className="space-y-2">
@@ -396,20 +506,122 @@ export function Step4Questionnaire() {
             </div>
           )}
 
-          <div className="space-y-2">
-            <label htmlFor="coverStartDate" className="block text-base font-semibold text-[#1D1D1D]">
+          {/* Custom Enterprise Date Picker */}
+          <div ref={calendarRef} className="space-y-2 relative">
+            <label htmlFor="coverStartDateBtn" className="block text-base font-semibold text-[#1D1D1D]">
               Cover start date
             </label>
-            <input
-              id="coverStartDate"
-              type="date"
-              value={answers.coverStartDate}
-              onChange={(e) => {
-                updateAnswers({ coverStartDate: e.target.value });
-                clearFieldError("coverStartDate");
-              }}
-              className="w-full px-4 py-3.5 rounded-xl bg-white border-[1.5px] border-[#CFCBC2] text-base font-medium text-[#1D1D1D] tabular-nums focus:outline-none focus:border-[#1D1D1D] focus:ring-2 focus:ring-[#1D1D1D]/15"
-            />
+            <button
+              id="coverStartDateBtn"
+              type="button"
+              onClick={() => setCalendarOpen((open) => !open)}
+              aria-expanded={calendarOpen}
+              aria-haspopup="dialog"
+              className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-white border-[1.5px] text-base font-medium text-[#1D1D1D] tabular-nums transition-colors focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
+                calendarOpen
+                  ? "border-[#1D1D1D]"
+                  : "border-[#CFCBC2] hover:border-[#1D1D1D]/60"
+              }`}
+            >
+              <span>{formatDisplayDate(answers.coverStartDate || todayIso, todayIso)}</span>
+              <Calendar className="w-5 h-5 text-[#5C6963] shrink-0" />
+            </button>
+
+            {calendarOpen && (
+              <div
+                role="dialog"
+                aria-label="Choose cover start date"
+                className="absolute z-30 left-0 sm:right-0 sm:left-auto bottom-full mb-2 w-full sm:w-[310px] p-4 rounded-2xl bg-white border border-[#DDD7CB] shadow-xl"
+              >
+                {/* Month header */}
+                <div className="flex items-center justify-between mb-3">
+                  <button
+                    type="button"
+                    onClick={handlePrevMonth}
+                    disabled={!canGoPrevMonth}
+                    aria-label="Previous month"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-[#1D1D1D] hover:bg-[#F3F1EC] disabled:opacity-30 disabled:hover:bg-transparent transition-colors"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <span className="text-sm font-bold text-[#1D1D1D]">
+                    {MONTHS[viewMonth]} {viewYear}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleNextMonth}
+                    aria-label="Next month"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-[#1D1D1D] hover:bg-[#F3F1EC] transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Weekday headers */}
+                <div className="grid grid-cols-7 gap-1 mb-1">
+                  {WEEKDAYS.map((day) => (
+                    <span
+                      key={day}
+                      className="text-center text-[11px] font-bold uppercase tracking-wider text-[#8E9994] py-1"
+                    >
+                      {day}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Day grid */}
+                <div className="grid grid-cols-7 gap-1">
+                  {calendarCells.map((day, idx) => {
+                    if (day === null) {
+                      return <span key={`empty-${idx}`} className="h-9" />;
+                    }
+                    const iso = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                    const isPast = iso < todayIso;
+                    const isSelected = (answers.coverStartDate || todayIso) === iso;
+                    const isToday = iso === todayIso;
+
+                    return (
+                      <button
+                        key={iso}
+                        type="button"
+                        disabled={isPast}
+                        onClick={() => selectDateIso(iso)}
+                        className={`h-9 rounded-lg text-sm font-semibold tabular-nums transition-colors ${
+                          isSelected
+                            ? "bg-[#FF5C00] text-white shadow-xs"
+                            : isPast
+                              ? "text-[#CFCBC2] cursor-not-allowed"
+                              : isToday
+                                ? "bg-[#FFF3EC] text-[#FF5C00] hover:bg-[#FFE5D6]"
+                                : "text-[#1D1D1D] hover:bg-[#F3F1EC]"
+                        }`}
+                      >
+                        {day}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Footer shortcut */}
+                <div className="mt-3 pt-2.5 border-t border-[#EFECE4] flex items-center justify-between">
+                  <span className="text-xs font-medium text-[#5C6963]">
+                    Policy starts at 00:01 GMT
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const d = parseIsoDate(todayIso)!;
+                      setViewYear(d.getFullYear());
+                      setViewMonth(d.getMonth());
+                      selectDateIso(todayIso);
+                    }}
+                    className="text-xs font-bold text-[#FF5C00] hover:underline"
+                  >
+                    Today
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
