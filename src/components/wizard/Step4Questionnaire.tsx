@@ -127,14 +127,25 @@ export function Step4Questionnaire() {
       coverStartDate: answers.coverStartDate || todayIso,
     });
 
+    const nextErrors: FieldErrors = {};
+
     if (!result.success) {
-      const nextErrors: FieldErrors = {};
       for (const issue of result.error.issues) {
         const key = issue.path[0] as keyof FieldErrors;
         if (key && !nextErrors[key]) {
           nextErrors[key] = issue.message;
         }
       }
+    }
+
+    if (answers.coverBusinessEquipment) {
+      const numericEquipment = Number(answers.equipmentCoverAmount.replace(/,/g, "").trim());
+      if (!Number.isFinite(numericEquipment) || numericEquipment < 1000 || numericEquipment > 250000) {
+        nextErrors.equipmentCoverAmount = "Enter an amount between £1,000 and £250,000.";
+      }
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       return;
     }
@@ -495,14 +506,25 @@ export function Step4Questionnaire() {
                 <input
                   id="equipmentCoverAmount"
                   type="text"
+                  inputMode="numeric"
                   value={answers.equipmentCoverAmount}
                   onChange={(e) => {
                     updateAnswers({ equipmentCoverAmount: e.target.value });
                     clearFieldError("equipmentCoverAmount");
                   }}
-                  className="w-full pl-9 pr-4 py-3.5 rounded-xl bg-white border-[1.5px] border-[#CFCBC2] text-base font-medium text-[#1D1D1D] tabular-nums focus:outline-none focus:border-[#1D1D1D] focus:ring-2 focus:ring-[#1D1D1D]/15"
+                  aria-invalid={!!errors.equipmentCoverAmount}
+                  className={`w-full pl-9 pr-4 py-3.5 rounded-xl bg-white border-[1.5px] text-base font-medium text-[#1D1D1D] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
+                    errors.equipmentCoverAmount
+                      ? "border-rose-500"
+                      : "border-[#CFCBC2] focus:border-[#1D1D1D]"
+                  }`}
                 />
               </div>
+              {errors.equipmentCoverAmount && (
+                <p role="alert" className="text-sm font-medium text-rose-600">
+                  {errors.equipmentCoverAmount}
+                </p>
+              )}
             </div>
           )}
 
