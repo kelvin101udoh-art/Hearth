@@ -38,7 +38,7 @@ export function Step4Questionnaire() {
       annualTurnover: answers.annualTurnover,
       employeesInput: answers.employeesInput,
       previousClaims: answers.previousClaims,
-      equipmentCoverAmount: answers.equipmentCoverAmount,
+      equipmentCoverAmount: answers.coverBusinessEquipment ? answers.equipmentCoverAmount : "15000",
       coverStartDate: answers.coverStartDate,
     });
 
@@ -233,26 +233,28 @@ export function Step4Questionnaire() {
 
         {/* Equipment cover amount & Cover start date */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <label htmlFor="equipmentCoverAmount" className="block text-base font-semibold text-[#1D1D1D]">
-              Business equipment cover amount
-            </label>
-            <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-base font-semibold text-[#5C6963]">
-                £
-              </span>
-              <input
-                id="equipmentCoverAmount"
-                type="text"
-                value={answers.equipmentCoverAmount}
-                onChange={(e) => {
-                  updateAnswers({ equipmentCoverAmount: e.target.value });
-                  clearFieldError("equipmentCoverAmount");
-                }}
-                className="w-full pl-9 pr-4 py-3.5 rounded-xl bg-white border-[1.5px] border-[#CFCBC2] text-base font-medium text-[#1D1D1D] tabular-nums focus:outline-none focus:border-[#1D1D1D] focus:ring-2 focus:ring-[#1D1D1D]/15"
-              />
+          {answers.coverBusinessEquipment && (
+            <div className="space-y-2">
+              <label htmlFor="equipmentCoverAmount" className="block text-base font-semibold text-[#1D1D1D]">
+                Business equipment cover amount
+              </label>
+              <div className="relative">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-base font-semibold text-[#5C6963]">
+                  £
+                </span>
+                <input
+                  id="equipmentCoverAmount"
+                  type="text"
+                  value={answers.equipmentCoverAmount}
+                  onChange={(e) => {
+                    updateAnswers({ equipmentCoverAmount: e.target.value });
+                    clearFieldError("equipmentCoverAmount");
+                  }}
+                  className="w-full pl-9 pr-4 py-3.5 rounded-xl bg-white border-[1.5px] border-[#CFCBC2] text-base font-medium text-[#1D1D1D] tabular-nums focus:outline-none focus:border-[#1D1D1D] focus:ring-2 focus:ring-[#1D1D1D]/15"
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="space-y-2">
             <label htmlFor="coverStartDate" className="block text-base font-semibold text-[#1D1D1D]">
