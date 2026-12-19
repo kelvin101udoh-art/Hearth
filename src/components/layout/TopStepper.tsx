@@ -17,7 +17,6 @@ export function TopStepper() {
   const pathname = usePathname();
   const currentStep = useHearthStore((s) => s.currentStep);
 
-  // Map route + wizard step to the 5 high-level stepper stages
   let activeStage = 1;
   let allComplete = false;
 
@@ -29,7 +28,6 @@ export function TopStepper() {
   } else if (pathname.startsWith("/quote")) {
     activeStage = 4;
   } else {
-    // Wizard on "/" (Steps 1-5)
     if (currentStep === 1) activeStage = 1;
     else if (currentStep === 2) activeStage = 2;
     else if (currentStep >= 3) activeStage = 3;
@@ -52,8 +50,8 @@ export function TopStepper() {
                     isCompleted
                       ? "bg-[#11382C] text-white"
                       : isCurrent
-                      ? "bg-white text-[#11382C] ring-2 ring-[#11382C]"
-                      : "bg-[#F2EFE9] text-[#5C6963] border border-[#DDD7CB]"
+                      ? "bg-[#FDF3EC] text-[#D96B27] ring-2 ring-[#D96B27]"
+                      : "bg-white text-[#6B7280] border border-[#D1D5DB]"
                   }`}
                   aria-current={isCurrent ? "step" : undefined}
                 >
@@ -64,12 +62,12 @@ export function TopStepper() {
                   )}
                 </div>
                 <span
-                  className={`mt-1.5 text-[11px] font-medium whitespace-nowrap ${
+                  className={`mt-1.5 text-[11px] whitespace-nowrap ${
                     isCurrent
-                      ? "text-[#11382C] font-semibold"
+                      ? "text-[#D96B27] font-semibold"
                       : isCompleted
-                      ? "text-[#16221D]"
-                      : "text-[#6E7873]"
+                      ? "text-[#11382C] font-medium"
+                      : "text-[#6B7280] font-medium"
                   }`}
                 >
                   {stage.label}
@@ -81,7 +79,7 @@ export function TopStepper() {
                   className={`w-12 lg:w-16 h-[2px] -mt-5 mx-1.5 transition-colors ${
                     allComplete || stage.id < activeStage
                       ? "bg-[#11382C]"
-                      : "bg-[#E6E1D6]"
+                      : "bg-[#E5E7EB]"
                   }`}
                   aria-hidden="true"
                 />
@@ -101,11 +99,11 @@ export function TopStepper() {
                   STAGES[activeStage - 1]?.label
                 }`}
           </span>
-          <span className="text-[#5C6963] tabular-nums">
+          <span className="text-[#6B7280] tabular-nums">
             {allComplete ? "100%" : `${Math.round((activeStage / STAGES.length) * 100)}%`}
           </span>
         </div>
-        <div className="w-full h-1.5 bg-[#ECE8DF] rounded-full overflow-hidden">
+        <div className="w-full h-1.5 bg-[#E5E7EB] rounded-full overflow-hidden">
           <div
             className="h-full bg-[#11382C] rounded-full transition-all duration-300"
             style={{

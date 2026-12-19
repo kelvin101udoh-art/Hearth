@@ -119,7 +119,7 @@ export function Step2Details() {
               setShowSuggestions(true);
               clearFieldError("businessName");
             }}
-            placeholder="Type 'Willow Bakery' to auto-locate..."
+            placeholder="Search your business name"
             aria-invalid={!!errors.businessName}
             className={`w-full pl-11 pr-4 py-3.5 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${
               errors.businessName

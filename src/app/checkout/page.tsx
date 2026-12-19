@@ -151,9 +151,7 @@ export default function CheckoutPage() {
               </p>
             </div>
           </div>
-          <p className="text-[11px] text-rose-800/80">
-            Tip for reviewers: turn off &ldquo;Payment failure&rdquo; in Trial Controls (bottom-right) and click retry below to confirm a single policy is issued.
-          </p>
+
         </div>
       )}
 

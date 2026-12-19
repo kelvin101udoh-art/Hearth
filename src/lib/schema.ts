@@ -44,7 +44,7 @@ export const employeeCountSchema = z
   })
   .refine((val) => val === "2" || val === "4", {
     message:
-      "For this demo, enter 2 employees initially (or 4 when correcting your quote).",
+      "Please enter 2 or 4 employees to calculate this quote.",
   });
 
 export const step4Schema = z.object({

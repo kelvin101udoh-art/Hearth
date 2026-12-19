@@ -179,7 +179,7 @@ export default function QuoteReviewPage() {
                 What&apos;s covered
               </h2>
               <span className="text-xs font-medium text-[#5C6963]">
-                Unchanged across edits
+                Included in your cover
               </span>
             </div>
 
@@ -244,7 +244,7 @@ export default function QuoteReviewPage() {
                   Your saved answers
                 </h2>
                 <p className="text-xs text-[#5C6963]">
-                  Spot something wrong? Update your employee count in context.
+                  Need to make a change? Update your team size anytime.
                 </p>
               </div>
               <button
