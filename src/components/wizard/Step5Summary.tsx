@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Pencil,
@@ -44,6 +44,21 @@ export function Step5Summary() {
 
   const isGenerating = quoteStatus === "generating";
   const isFailed = quoteStatus === "generation_failed";
+  const [loadingStage, setLoadingStage] = useState(0);
+
+  useEffect(() => {
+    if (!isGenerating) {
+      setLoadingStage(0);
+      return;
+    }
+    setLoadingStage(0);
+    const t1 = window.setTimeout(() => setLoadingStage(1), 450);
+    const t2 = window.setTimeout(() => setLoadingStage(2), 900);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [isGenerating]);
 
   const handleSubmit = async () => {
     const ok = await generateInitialQuote();
@@ -87,19 +102,27 @@ export function Step5Summary() {
             "Verifying business activity & premises",
             `Applying ${coverSummaryText || "selected cover limits"}`,
             "Calculating monthly rate",
-          ].map((label, idx) => (
-            <div
-              key={label}
-              className="flex items-center gap-3 text-sm font-medium text-[#1D1D1D]"
-            >
-              {idx < 2 ? (
-                <CheckCircle2 className="w-4 h-4 text-[#1D1D1D] shrink-0" />
-              ) : (
-                <Loader2 className="w-4 h-4 text-[#FF5C00] animate-spin shrink-0" />
-              )}
-              <span>{label}</span>
-            </div>
-          ))}
+          ].map((label, idx) => {
+            const isDone = idx < loadingStage;
+            const isActive = idx === loadingStage;
+            return (
+              <div
+                key={label}
+                className={`flex items-center gap-3 text-sm font-medium transition-colors duration-200 ${
+                  isDone || isActive ? "text-[#1D1D1D]" : "text-[#9AA39E]"
+                }`}
+              >
+                {isDone ? (
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                ) : isActive ? (
+                  <Loader2 className="w-4 h-4 text-[#FF5C00] animate-spin shrink-0" />
+                ) : (
+                  <span className="w-4 h-4 rounded-full border-[1.5px] border-[#D8D3C8] shrink-0" />
+                )}
+                <span>{label}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
     );
