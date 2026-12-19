@@ -212,7 +212,7 @@ export function Step1Activity() {
       <div className="pt-1 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-sm text-[#5C6963]">
           <ShieldCheck className="w-4 h-4 text-[#11382C] shrink-0" />
-          <span>No account required · Progress auto-saved in your browser.</span>
+          <span>No account required · Progress saved automatically.</span>
         </div>
 
         <button
