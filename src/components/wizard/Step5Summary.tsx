@@ -77,7 +77,7 @@ export function Step5Summary() {
           <CheckCircle2 className="w-3.5 h-3.5" />
           <span>Step 5 of 5 · Check Your Answers</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#11382C]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#11382C]">
           Review your application
         </h1>
         <p className="text-sm text-[#5C6963]">

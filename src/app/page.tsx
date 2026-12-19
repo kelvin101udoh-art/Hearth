@@ -19,7 +19,7 @@ export default function QuoteWizardPage() {
 
   if (!mounted) {
     return (
-      <div className="max-w-[560px] mx-auto pt-6 animate-pulse space-y-6">
+      <div className="max-w-[740px] mx-auto pt-6 animate-pulse space-y-6">
         <div className="h-9 w-2/3 bg-gray-100 rounded-lg" />
         <div className="grid grid-cols-3 gap-4">
           <div className="h-28 bg-gray-50 rounded-xl border border-gray-200" />
@@ -31,7 +31,7 @@ export default function QuoteWizardPage() {
   }
 
   return (
-    <div className="max-w-[560px] mx-auto pt-4 sm:pt-8 pb-16">
+    <div className="max-w-[740px] mx-auto pt-4 sm:pt-8 pb-16">
       <AnimatePresence mode="wait">
         <motion.div
           key={currentStep}

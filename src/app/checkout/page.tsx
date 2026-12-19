@@ -122,7 +122,7 @@ export default function CheckoutPage() {
           <span>Back to quote review</span>
         </button>
 
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#11382C]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#11382C]">
           Demo checkout
         </h1>
         <p className="text-sm text-[#5C6963]">

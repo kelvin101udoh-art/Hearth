@@ -93,7 +93,7 @@ export function Step2Details() {
           <ArrowLeft className="w-4 h-4" />
           <span>Back to business activity</span>
         </button>
-        <h1 className="text-3xl font-bold tracking-[-0.025em] text-[#11382C]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#11382C]">
           Now, let&apos;s find your business.
         </h1>
         <p className="text-sm text-[#5C6963]">
