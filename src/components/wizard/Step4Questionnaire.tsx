@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, ShieldCheck } from "lucide-react";
 import { useHearthStore } from "@/lib/store";
 import { step4Schema } from "@/lib/schema";
 
@@ -17,12 +17,24 @@ type FieldErrors = Partial<
   >
 >;
 
+const PUBLIC_LIABILITY_LIMITS = [
+  { value: "1000000", label: "£1,000,000", note: "Standard" },
+  { value: "2000000", label: "£2,000,000", note: "Popular" },
+  { value: "5000000", label: "£5,000,000", note: "High footfall" },
+];
+
 export function Step4Questionnaire() {
   const answers = useHearthStore((s) => s.answers);
   const updateAnswers = useHearthStore((s) => s.updateAnswers);
   const setCurrentStep = useHearthStore((s) => s.setCurrentStep);
 
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [publicLiabilityLimit, setPublicLiabilityLimit] = useState("1000000");
+
+  // Progressive disclosure state when "Yes, 1 or more" claims is selected
+  const [claimCount, setClaimCount] = useState<"1" | "2" | "3+">("1");
+  const [claimValue, setClaimValue] = useState("");
+  const [claimClosed, setClaimClosed] = useState<"yes" | "no">("yes");
 
   const clearFieldError = (field: keyof FieldErrors) => {
     if (errors[field]) {
@@ -38,7 +50,9 @@ export function Step4Questionnaire() {
       annualTurnover: answers.annualTurnover,
       employeesInput: answers.employeesInput,
       previousClaims: answers.previousClaims,
-      equipmentCoverAmount: answers.coverBusinessEquipment ? answers.equipmentCoverAmount : "15000",
+      equipmentCoverAmount: answers.coverBusinessEquipment
+        ? answers.equipmentCoverAmount
+        : "15000",
       coverStartDate: answers.coverStartDate,
     });
 
@@ -61,6 +75,7 @@ export function Step4Questionnaire() {
   };
 
   const hasErrors = Object.values(errors).some(Boolean);
+  const hasClaims = answers.previousClaims === "Yes, 1 or more";
 
   return (
     <form onSubmit={handleContinue} noValidate className="space-y-6">
@@ -194,8 +209,8 @@ export function Step4Questionnaire() {
           )}
         </div>
 
-        {/* Previous Claims */}
-        <div className="space-y-2.5">
+        {/* Previous Claims + Enterprise Progressive Disclosure */}
+        <div className="space-y-3">
           <span className="block text-base font-semibold text-[#1D1D1D]">
             Have you had any insurance claims in the last 3 years?
           </span>
@@ -211,9 +226,9 @@ export function Step4Questionnaire() {
                     clearFieldError("previousClaims");
                   }}
                   aria-pressed={selected}
-                  className={`flex items-center gap-2.5 px-5 py-3 rounded-xl border-[1.5px] text-base font-semibold transition-colors ${
+                  className={`flex items-center gap-2.5 px-5 py-3 rounded-xl border-[1.5px] text-base font-semibold transition-all ${
                     selected
-                      ? "border-[#1D1D1D] bg-[#1D1D1D]/[0.05] text-[#1D1D1D]"
+                      ? "border-[#1D1D1D] bg-[#1D1D1D]/[0.05] text-[#1D1D1D] shadow-2xs"
                       : "border-[#CFCBC2] bg-white text-[#1D1D1D] hover:bg-[#FAF8F4]"
                   }`}
                 >
@@ -229,9 +244,134 @@ export function Step4Questionnaire() {
               );
             })}
           </div>
+
+          {hasClaims && (
+            <div className="p-5 rounded-2xl bg-white border-[1.5px] border-[#DDD7CB] shadow-sm space-y-4">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EFECE4]">
+                <span className="text-sm font-bold text-[#1D1D1D]">
+                  Recent claim details
+                </span>
+                <span className="text-xs font-medium text-[#5C6963]">
+                  Last 36 months
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <span className="block text-sm font-semibold text-[#1D1D1D]">
+                    How many claims?
+                  </span>
+                  <div className="grid grid-cols-3 gap-2">
+                    {(["1", "2", "3+"] as const).map((count) => {
+                      const active = claimCount === count;
+                      return (
+                        <button
+                          key={count}
+                          type="button"
+                          onClick={() => setClaimCount(count)}
+                          className={`py-2.5 rounded-xl border-[1.5px] text-sm font-bold transition-colors ${
+                            active
+                              ? "border-[#1D1D1D] bg-[#1D1D1D] text-white"
+                              : "border-[#CFCBC2] bg-[#FAF9F6] text-[#1D1D1D] hover:border-[#1D1D1D]/50"
+                          }`}
+                        >
+                          {count}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label htmlFor="claimValue" className="block text-sm font-semibold text-[#1D1D1D]">
+                    Approximate total value
+                  </label>
+                  <div className="relative">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#5C6963]">
+                      £
+                    </span>
+                    <input
+                      id="claimValue"
+                      type="text"
+                      inputMode="numeric"
+                      value={claimValue}
+                      onChange={(e) => setClaimValue(e.target.value)}
+                      placeholder="e.g. 2500"
+                      className="w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border-[1.5px] border-[#CFCBC2] text-sm font-medium text-[#1D1D1D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:bg-white focus:border-[#1D1D1D]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span className="text-sm font-semibold text-[#1D1D1D]">
+                  Are all claims now closed?
+                </span>
+                <div className="flex items-center gap-2">
+                  {(["yes", "no"] as const).map((status) => {
+                    const active = claimClosed === status;
+                    return (
+                      <button
+                        key={status}
+                        type="button"
+                        onClick={() => setClaimClosed(status)}
+                        className={`px-4 py-1.5 rounded-full border-[1.5px] text-xs font-bold uppercase tracking-wide transition-colors ${
+                          active
+                            ? "border-[#1D1D1D] bg-[#1D1D1D] text-white"
+                            : "border-[#CFCBC2] bg-white text-[#5C6963] hover:border-[#1D1D1D]/50"
+                        }`}
+                      >
+                        {status === "yes" ? "Yes, closed" : "Still open"}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Equipment cover amount & Cover start date */}
+        {/* Dynamic Public Liability Limit (shown when Public Liability is selected) */}
+        {answers.coverPublicLiability && (
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-base font-semibold text-[#1D1D1D]">
+                Public liability indemnity limit
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5C6963]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#FF5C00]" />
+                Included in quote
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {PUBLIC_LIABILITY_LIMITS.map((item) => {
+                const selected = publicLiabilityLimit === item.value;
+                return (
+                  <button
+                    key={item.value}
+                    type="button"
+                    onClick={() => setPublicLiabilityLimit(item.value)}
+                    aria-pressed={selected}
+                    className={`flex items-center justify-between sm:flex-col sm:items-start gap-1 px-4 py-3 rounded-xl border-[1.5px] text-left transition-all ${
+                      selected
+                        ? "border-[#1D1D1D] bg-white ring-1 ring-[#1D1D1D] shadow-2xs"
+                        : "border-[#CFCBC2] bg-white hover:border-[#1D1D1D]/50"
+                    }`}
+                  >
+                    <span className="text-base font-bold text-[#1D1D1D] tabular-nums">
+                      {item.label}
+                    </span>
+                    <span className="text-xs font-medium text-[#5C6963]">
+                      {item.note}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Equipment cover amount (conditional) & Cover start date */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {answers.coverBusinessEquipment && (
             <div className="space-y-2">
