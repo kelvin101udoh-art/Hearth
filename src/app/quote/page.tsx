@@ -441,7 +441,7 @@ export default function QuoteReviewPage() {
                   className="mt-1 w-4 h-4 rounded accent-[#1D1D1D] cursor-pointer disabled:cursor-not-allowed"
                 />
                 <span className="text-sm text-[#1D1D1D] leading-relaxed">
-                  I confirm my business details ({employeeCount} employees) are accurate and I accept this{" "}
+                  I confirm my business details, including <strong className="font-semibold tabular-nums">{employeeCount} {employeeCount === 1 ? "employee" : "employees"}</strong>, are accurate and I accept this{" "}
                   <strong className="font-bold tabular-nums">
                     £{currentPrice}/month
                   </strong>{" "}
