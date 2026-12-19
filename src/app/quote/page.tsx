@@ -415,10 +415,10 @@ export default function QuoteReviewPage() {
                     Payment schedule
                   </span>
                   <span className="font-bold text-[#1D1D1D] block tabular-nums">
-                    12 monthly payments of £{currentPrice} (£{annualTotal.toLocaleString("en-GB")} total)
+                    12 monthly payments of £{currentPrice}
                   </span>
-                  <span className="text-xs text-[#5C6963] block">
-                    First £{currentPrice} due at checkout · £0 instalment fees
+                  <span className="text-xs text-[#5C6963] block tabular-nums">
+                    £{annualTotal.toLocaleString("en-GB")} annual total · First £{currentPrice} due today · £0 fees
                   </span>
                 </div>
               </div>
