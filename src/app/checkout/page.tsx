@@ -466,22 +466,25 @@ export default function CheckoutPage() {
                 )}
               </button>
 
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#5C6963]">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#1D1D1D]" />
-                  <span>256-bit encrypted</span>
-                </span>
-                <span>·</span>
-                <span>Idempotent duplicate-charge protection</span>
-                <span>·</span>
-                <button
-                  type="button"
-                  disabled={isProcessing}
-                  onClick={() => router.push("/quote")}
-                  className="underline underline-offset-4 hover:text-[#1D1D1D] disabled:opacity-50 transition-colors"
-                >
-                  Review quote terms
-                </button>
+              <div className="space-y-2 text-center text-xs text-[#5C6963]">
+                <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                  <span className="inline-flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#1D1D1D]" />
+                    <span>256-bit encrypted</span>
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>Duplicate-charge protected</span>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    disabled={isProcessing}
+                    onClick={() => router.push("/quote")}
+                    className="underline underline-offset-4 hover:text-[#1D1D1D] disabled:opacity-50 transition-colors"
+                  >
+                    Review quote terms
+                  </button>
+                </div>
               </div>
             </div>
           </div>
