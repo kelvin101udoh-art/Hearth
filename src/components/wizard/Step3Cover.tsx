@@ -15,8 +15,8 @@ export function Step3Cover() {
   const handleContinue = (e: React.FormEvent) => {
     e.preventDefault();
     const result = step3Schema.safeParse({
-      includePublicLiability: answers.includePublicLiability,
-      includeBusinessEquipment: answers.includeBusinessEquipment,
+      coverPublicLiability: answers.coverPublicLiability,
+      coverBusinessEquipment: answers.coverBusinessEquipment,
       equipmentCoverAmount: answers.equipmentCoverAmount,
     });
 
@@ -76,13 +76,13 @@ export function Step3Cover() {
           type="button"
           onClick={() => {
             updateAnswers({
-              includePublicLiability: !answers.includePublicLiability,
+              coverPublicLiability: !answers.coverPublicLiability,
             });
             if (error) setError(null);
           }}
-          aria-pressed={answers.includePublicLiability}
+          aria-pressed={answers.coverPublicLiability}
           className={`w-full text-left p-5 sm:p-6 rounded-2xl border-[1.5px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2 ${
-            answers.includePublicLiability
+            answers.coverPublicLiability
               ? "bg-white border-[#1D1D1D] ring-1 ring-[#1D1D1D] shadow-sm"
               : "bg-white border-[#CFCBC2] hover:border-[#1D1D1D]/60"
           }`}
@@ -91,7 +91,7 @@ export function Step3Cover() {
             <div className="flex items-start gap-4">
               <div
                 className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                  answers.includePublicLiability
+                  answers.coverPublicLiability
                     ? "bg-[#1D1D1D] text-white"
                     : "bg-[#FFF3EC] text-[#FF5C00]"
                 }`}
@@ -115,13 +115,13 @@ export function Step3Cover() {
 
             <span
               className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-1 transition-colors ${
-                answers.includePublicLiability
+                answers.coverPublicLiability
                   ? "bg-[#1D1D1D] text-white"
                   : "border-[1.5px] border-[#CFCBC2] bg-white"
               }`}
               aria-hidden="true"
             >
-              {answers.includePublicLiability && (
+              {answers.coverPublicLiability && (
                 <Check className="w-3.5 h-3.5 stroke-[3]" />
               )}
             </span>
@@ -133,13 +133,13 @@ export function Step3Cover() {
           type="button"
           onClick={() => {
             updateAnswers({
-              includeBusinessEquipment: !answers.includeBusinessEquipment,
+              coverBusinessEquipment: !answers.coverBusinessEquipment,
             });
             if (error) setError(null);
           }}
-          aria-pressed={answers.includeBusinessEquipment}
+          aria-pressed={answers.coverBusinessEquipment}
           className={`w-full text-left p-5 sm:p-6 rounded-2xl border-[1.5px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2 ${
-            answers.includeBusinessEquipment
+            answers.coverBusinessEquipment
               ? "bg-white border-[#1D1D1D] ring-1 ring-[#1D1D1D] shadow-sm"
               : "bg-white border-[#CFCBC2] hover:border-[#1D1D1D]/60"
           }`}
@@ -148,7 +148,7 @@ export function Step3Cover() {
             <div className="flex items-start gap-4">
               <div
                 className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                  answers.includeBusinessEquipment
+                  answers.coverBusinessEquipment
                     ? "bg-[#1D1D1D] text-white"
                     : "bg-[#FFF3EC] text-[#FF5C00]"
                 }`}
@@ -175,13 +175,13 @@ export function Step3Cover() {
 
             <span
               className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-1 transition-colors ${
-                answers.includeBusinessEquipment
+                answers.coverBusinessEquipment
                   ? "bg-[#1D1D1D] text-white"
                   : "border-[1.5px] border-[#CFCBC2] bg-white"
               }`}
               aria-hidden="true"
             >
-              {answers.includeBusinessEquipment && (
+              {answers.coverBusinessEquipment && (
                 <Check className="w-3.5 h-3.5 stroke-[3]" />
               )}
             </span>
