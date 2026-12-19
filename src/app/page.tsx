@@ -19,26 +19,26 @@ export default function QuoteWizardPage() {
 
   if (!mounted) {
     return (
-      <div className="max-w-2xl mx-auto pt-6 animate-pulse space-y-6">
-        <div className="h-9 w-2/3 bg-[#EAE5DB] rounded-lg" />
+      <div className="max-w-[560px] mx-auto pt-6 animate-pulse space-y-6">
+        <div className="h-9 w-2/3 bg-gray-100 rounded-lg" />
         <div className="grid grid-cols-3 gap-4">
-          <div className="h-28 bg-white rounded-2xl border border-[#E6E1D6]" />
-          <div className="h-28 bg-white rounded-2xl border border-[#E6E1D6]" />
-          <div className="h-28 bg-white rounded-2xl border border-[#E6E1D6]" />
+          <div className="h-28 bg-gray-50 rounded-xl border border-gray-200" />
+          <div className="h-28 bg-gray-50 rounded-xl border border-gray-200" />
+          <div className="h-28 bg-gray-50 rounded-xl border border-gray-200" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-2xl mx-auto pt-2 sm:pt-6 pb-12">
+    <div className="max-w-[560px] mx-auto pt-4 sm:pt-8 pb-16">
       <AnimatePresence mode="wait">
         <motion.div
           key={currentStep}
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
           {currentStep === 1 && <Step1Activity />}
           {currentStep === 2 && <Step2Details />}
