@@ -1,0 +1,285 @@
+"use client";
+
+import React, { useState } from "react";
+import { ArrowLeft, ArrowRight, AlertCircle, ClipboardList } from "lucide-react";
+import { useHearthStore } from "@/lib/store";
+import { step4Schema } from "@/lib/schema";
+
+type FieldErrors = Partial<
+  Record<
+    | "tradingSince"
+    | "annualTurnover"
+    | "employeesInput"
+    | "previousClaims"
+    | "equipmentCoverAmount"
+    | "coverStartDate",
+    string
+  >
+>;
+
+export function Step4Questionnaire() {
+  const answers = useHearthStore((s) => s.answers);
+  const updateAnswers = useHearthStore((s) => s.updateAnswers);
+  const setCurrentStep = useHearthStore((s) => s.setCurrentStep);
+
+  const [errors, setErrors] = useState<FieldErrors>({});
+
+  const clearFieldError = (field: keyof FieldErrors) => {
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
+
+  const handleContinue = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const result = step4Schema.safeParse({
+      tradingSince: answers.tradingSince,
+      annualTurnover: answers.annualTurnover,
+      employeesInput: answers.employeesInput,
+      previousClaims: answers.previousClaims,
+      equipmentCoverAmount: answers.equipmentCoverAmount,
+      coverStartDate: answers.coverStartDate,
+    });
+
+    if (!result.success) {
+      const nextErrors: FieldErrors = {};
+      for (const issue of result.error.issues) {
+        const key = issue.path[0] as keyof FieldErrors;
+        if (key && !nextErrors[key]) {
+          nextErrors[key] = issue.message;
+        }
+      }
+      setErrors(nextErrors);
+      return;
+    }
+
+    const parsedEmployees = Number(answers.employeesInput.trim());
+    updateAnswers({ employees: parsedEmployees });
+    setErrors({});
+    setCurrentStep(5);
+  };
+
+  const hasErrors = Object.values(errors).some(Boolean);
+
+  return (
+    <form onSubmit={handleContinue} noValidate className="space-y-6">
+      <div className="space-y-2">
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#D96B27]">
+          <ClipboardList className="w-3.5 h-3.5" />
+          <span>Step 4 of 5 · Operations &amp; Team</span>
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#11382C]">
+          A few final details for your rate
+        </h1>
+        <p className="text-sm text-[#5C6963]">
+          Your answers are saved automatically as you type. You can review and edit anything on the next screen.
+        </p>
+      </div>
+
+      <div className="space-y-5">
+        {/* Trading since & Annual turnover */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label htmlFor="tradingSince" className="block text-sm font-medium text-[#16221D]">
+              Trading since (year)
+            </label>
+            <input
+              id="tradingSince"
+              type="text"
+              inputMode="numeric"
+              value={answers.tradingSince}
+              onChange={(e) => {
+                updateAnswers({ tradingSince: e.target.value });
+                clearFieldError("tradingSince");
+              }}
+              placeholder="e.g. 2023"
+              aria-invalid={!!errors.tradingSince}
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#11382C]/20 ${
+                errors.tradingSince
+                  ? "border-rose-500"
+                  : "border-[#D9D3C7] focus:border-[#11382C]"
+              }`}
+            />
+            {errors.tradingSince && (
+              <p role="alert" className="text-xs font-medium text-rose-600">
+                {errors.tradingSince}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="annualTurnover" className="block text-sm font-medium text-[#16221D]">
+              Estimated annual turnover
+            </label>
+            <div className="relative">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-[#5C6963]">
+                £
+              </span>
+              <input
+                id="annualTurnover"
+                type="text"
+                inputMode="numeric"
+                value={answers.annualTurnover}
+                onChange={(e) => {
+                  updateAnswers({ annualTurnover: e.target.value });
+                  clearFieldError("annualTurnover");
+                }}
+                placeholder="180000"
+                aria-invalid={!!errors.annualTurnover}
+                className={`w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#11382C]/20 ${
+                  errors.annualTurnover
+                    ? "border-rose-500"
+                    : "border-[#D9D3C7] focus:border-[#11382C]"
+                }`}
+              />
+            </div>
+            {errors.annualTurnover && (
+              <p role="alert" className="text-xs font-medium text-rose-600">
+                {errors.annualTurnover}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Employees Count */}
+        <div className="space-y-1.5">
+          <label htmlFor="employeesInput" className="block text-sm font-medium text-[#16221D]">
+            Number of employees
+          </label>
+          <input
+            id="employeesInput"
+            type="text"
+            inputMode="numeric"
+            value={answers.employeesInput}
+            onChange={(e) => {
+              updateAnswers({ employeesInput: e.target.value });
+              clearFieldError("employeesInput");
+            }}
+            placeholder="e.g. 2"
+            aria-invalid={!!errors.employeesInput}
+            className={`w-full sm:w-48 px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#11382C]/20 ${
+              errors.employeesInput
+                ? "border-rose-500"
+                : "border-[#D9D3C7] focus:border-[#11382C]"
+            }`}
+          />
+          <p className="text-xs text-[#5C6963]">
+            Include full-time and part-time staff working in the shop.
+          </p>
+          {errors.employeesInput && (
+            <p role="alert" className="text-xs font-medium text-rose-600">
+              {errors.employeesInput}
+            </p>
+          )}
+        </div>
+
+        {/* Previous Claims */}
+        <div className="space-y-2">
+          <span className="block text-sm font-medium text-[#16221D]">
+            Have you had any insurance claims in the last 3 years?
+          </span>
+          <div className="flex items-center gap-3">
+            {["None", "Yes, 1 or more"].map((option) => {
+              const selected = answers.previousClaims === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => {
+                    updateAnswers({ previousClaims: option });
+                    clearFieldError("previousClaims");
+                  }}
+                  aria-pressed={selected}
+                  className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-sm font-medium transition-colors ${
+                    selected
+                      ? "border-[#11382C] bg-[#11382C]/[0.05] text-[#11382C]"
+                      : "border-[#D9D3C7] bg-white text-[#16221D] hover:bg-[#FAF8F4]"
+                  }`}
+                >
+                  <span
+                    className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                      selected ? "border-[#11382C]" : "border-[#CFC8BA]"
+                    }`}
+                  >
+                    {selected && <span className="w-2 h-2 rounded-full bg-[#11382C]" />}
+                  </span>
+                  <span>{option === "None" ? "No claims" : option}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Equipment cover amount & Cover start date */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label htmlFor="equipmentCoverAmount" className="block text-sm font-medium text-[#16221D]">
+              Business equipment cover amount
+            </label>
+            <div className="relative">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-[#5C6963]">
+                £
+              </span>
+              <input
+                id="equipmentCoverAmount"
+                type="text"
+                value={answers.equipmentCoverAmount}
+                onChange={(e) => {
+                  updateAnswers({ equipmentCoverAmount: e.target.value });
+                  clearFieldError("equipmentCoverAmount");
+                }}
+                className="w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-white border border-[#D9D3C7] text-sm text-[#16221D] tabular-nums focus:outline-none focus:border-[#11382C] focus:ring-2 focus:ring-[#11382C]/20"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="coverStartDate" className="block text-sm font-medium text-[#16221D]">
+              Cover start date
+            </label>
+            <input
+              id="coverStartDate"
+              type="date"
+              value={answers.coverStartDate}
+              onChange={(e) => {
+                updateAnswers({ coverStartDate: e.target.value });
+                clearFieldError("coverStartDate");
+              }}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D9D3C7] text-sm text-[#16221D] tabular-nums focus:outline-none focus:border-[#11382C] focus:ring-2 focus:ring-[#11382C]/20"
+            />
+          </div>
+        </div>
+      </div>
+
+      {hasErrors && (
+        <div
+          role="alert"
+          className="flex items-center gap-2 px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>Please fix the highlighted fields before continuing.</span>
+        </div>
+      )}
+
+      <div className="pt-2 flex items-center justify-between gap-4">
+        <button
+          type="button"
+          onClick={() => setCurrentStep(3)}
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#D9D3C7] bg-white hover:bg-[#FAF8F4] text-sm font-medium text-[#16221D] transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back</span>
+        </button>
+
+        <button
+          type="submit"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#11382C] hover:bg-[#0B261E] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+        >
+          <span>Review answers</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+    </form>
+  );
+}
