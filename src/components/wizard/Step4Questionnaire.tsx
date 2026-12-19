@@ -93,7 +93,7 @@ export function Step4Questionnaire() {
           A few final details for your rate.
         </h1>
         <p className="text-base sm:text-lg font-medium text-[#5C6963]">
-          Your answers are saved automatically as you type. You can review and edit anything on the next screen.
+          These help us calculate an accurate price for your business.
         </p>
       </div>
 
