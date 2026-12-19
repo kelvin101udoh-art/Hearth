@@ -164,16 +164,31 @@ export default function CheckoutPage() {
 
   return (
     <div className="space-y-6">
-      {/* Back link & Header */}
-      <div className="space-y-2">
+      {/* Header with wide hanging back arrow */}
+      <div className="relative space-y-2">
         <button
           type="button"
           onClick={() => router.push("/quote")}
           disabled={isProcessing}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C6963] hover:text-[#1D1D1D] disabled:opacity-50 transition-colors"
+          aria-label="Back to quote review"
+          className="mb-2 md:mb-0 md:absolute md:-left-16 md:top-1 inline-flex items-center justify-center w-12 h-11 rounded-full text-[#1D1D1D] hover:bg-black/5 disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D]"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to quote review</span>
+          <svg
+            width="34"
+            height="24"
+            viewBox="0 0 34 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M32 12H3M3 12L11.5 3.5M3 12L11.5 20.5"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
 
         <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.1] text-[#1D1D1D]">
