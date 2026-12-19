@@ -538,7 +538,7 @@ export default function CheckoutPage() {
             </dl>
 
             <p className="text-xs text-[#5C6963] tabular-nums">
-              Followed by 11 monthly payments of £{monthlyPrice} (£{annualTotal.toLocaleString("en-GB")} annual total).
+              Followed by 11 monthly payments of £{monthlyPrice} · £{annualTotal.toLocaleString("en-GB")} annual total
             </p>
 
             {/* Structured Cover Checklist */}
