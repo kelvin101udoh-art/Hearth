@@ -473,6 +473,15 @@ export default function CheckoutPage() {
                 </span>
                 <span>·</span>
                 <span>Idempotent duplicate-charge protection</span>
+                <span>·</span>
+                <button
+                  type="button"
+                  disabled={isProcessing}
+                  onClick={() => router.push("/quote")}
+                  className="underline underline-offset-4 hover:text-[#1D1D1D] disabled:opacity-50 transition-colors"
+                >
+                  Review quote terms
+                </button>
               </div>
             </div>
           </div>
