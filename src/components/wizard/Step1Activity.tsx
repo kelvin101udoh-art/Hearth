@@ -22,7 +22,7 @@ const INDUSTRIES = [
     id: "food-bev",
     label: "Food & Beverage",
     icon: UtensilsCrossed,
-    defaultActivity: "Retail bakery selling bread, cakes and pastries",
+    defaultActivity: "Food and beverage retail shop",
   },
   {
     id: "bakery",

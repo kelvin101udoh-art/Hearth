@@ -11,7 +11,7 @@ export function AppHeader() {
       {/* Subtle 3px brand signature bar */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#11382C] via-[#11382C] to-[#D96B27]" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3.5">
+      <div className="w-full px-5 sm:px-10 py-3.5">
         <div className="grid grid-cols-2 md:grid-cols-3 items-center gap-4">
           <div className="justify-self-start">
             <Link
