@@ -165,7 +165,7 @@ export function Step4Questionnaire() {
             }`}
           />
           <p className="text-xs text-[#5C6963]">
-            Include full-time and part-time staff working in the shop.
+            Include full-time and part-time staff working in the business.
           </p>
           {errors.employeesInput && (
             <p role="alert" className="text-xs font-medium text-rose-600">
@@ -262,7 +262,7 @@ export function Step4Questionnaire() {
         </div>
       )}
 
-      <div className="pt-2 flex items-center justify-between gap-4">
+      <div className="pt-2 flex items-center justify-end gap-4">
         <button
           type="button"
           onClick={() => setCurrentStep(3)}
