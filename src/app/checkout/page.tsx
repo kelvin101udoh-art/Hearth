@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Sparkles,
   CheckCircle2,
+  ReceiptText,
 } from "lucide-react";
 import { useHearthStore } from "@/lib/store";
 import { checkoutSchema } from "@/lib/schema";
@@ -24,10 +25,50 @@ type FieldErrors = Partial<
   >
 >;
 
+function parseIsoDate(iso: string | undefined): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!match) return null;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function formatLongUkDate(date: Date): string {
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+function getPolicyDateLabels(iso: string | undefined): {
+  startLabel: string;
+  endLabel: string;
+} {
+  const start = parseIsoDate(iso);
+  if (!start) {
+    return {
+      startLabel: COVER_DETAILS.startDateLabel,
+      endLabel: COVER_DETAILS.endDateLabel,
+    };
+  }
+  const end = new Date(start.getFullYear() + 1, start.getMonth(), start.getDate() - 1);
+  return {
+    startLabel: formatLongUkDate(start),
+    endLabel: formatLongUkDate(end),
+  };
+}
+
+function formatGbp(raw: string | undefined, fallback: number): string {
+  const numeric = Number((raw || "").replace(/[,£\s]/g, "").trim());
+  const value = Number.isFinite(numeric) && numeric > 0 ? numeric : fallback;
+  return `£${value.toLocaleString("en-GB")}`;
+}
+
 export default function CheckoutPage() {
   const router = useRouter();
 
   const answers = useHearthStore((s) => s.answers);
+  const quoteId = useHearthStore((s) => s.quoteId);
   const monthlyPrice = useHearthStore((s) => s.monthlyPrice);
   const isPriceStale = useHearthStore((s) => s.isPriceStale);
   const isAccepted = useHearthStore((s) => s.isAccepted);
@@ -77,6 +118,19 @@ export default function CheckoutPage() {
   const isProcessing = paymentStatus === "processing";
   const isFailed = paymentStatus === "failed";
   const annualTotal = monthlyPrice * 12;
+  const employeeCount = answers.employees ?? 4;
+
+  const { startLabel, endLabel } = getPolicyDateLabels(answers.coverStartDate);
+  const plLimitNumeric = Number(answers.publicLiabilityLimit || "1000000");
+  const formattedPlLimit = `Up to £${plLimitNumeric.toLocaleString("en-GB")}`;
+  const formattedEquipment = formatGbp(answers.equipmentCoverAmount, 15000);
+
+  const includedCovers = [
+    answers.coverPublicLiability ? `${formattedPlLimit} Public Liability` : null,
+    answers.coverBusinessEquipment
+      ? `${formattedEquipment} Business Equipment (${COVER_DETAILS.equipmentExcess})`
+      : null,
+  ].filter(Boolean);
 
   const clearError = (field: keyof FieldErrors) => {
     if (errors[field]) {
@@ -122,12 +176,12 @@ export default function CheckoutPage() {
           <span>Back to quote review</span>
         </button>
 
-        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.1] tracking-[-0.025em] text-[#1D1D1D]">
-          Demo checkout
+        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.1] text-[#1D1D1D]">
+          Demo checkout.
         </h1>
-        <p className="text-sm text-[#5C6963]">
+        <p className="text-base sm:text-lg font-medium text-[#5C6963]">
           Complete your simulated payment to activate cover for{" "}
-          <strong className="font-semibold text-[#16221D]">
+          <strong className="font-bold text-[#1D1D1D]">
             {answers.businessName || "Willow Bakery"}
           </strong>
           . No real card is charged.
@@ -138,20 +192,19 @@ export default function CheckoutPage() {
       {isFailed && paymentError && (
         <div
           role="alert"
-          className="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-3"
+          className="p-5 rounded-2xl bg-rose-50 border border-rose-200 space-y-2"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-rose-900">
+              <p className="text-sm font-bold text-rose-900">
                 Payment authorisation failed
               </p>
-              <p className="text-xs text-rose-700 leading-relaxed">
+              <p className="text-xs sm:text-sm text-rose-700 leading-relaxed">
                 {paymentError}
               </p>
             </div>
           </div>
-
         </div>
       )}
 
@@ -160,276 +213,307 @@ export default function CheckoutPage() {
         <form
           onSubmit={handlePay}
           noValidate
-          className="lg:col-span-7 bg-white rounded-3xl border border-[#E6E1D6] p-6 sm:p-8 shadow-xs space-y-6"
+          className="lg:col-span-7 bg-white rounded-2xl border border-[#E2DDD2] shadow-2xs overflow-hidden"
         >
-          {/* Clearly Labelled Test Payment Banner */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#FAF8F4] border border-[#E6E1D6]">
-            <div className="space-y-0.5">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D1D1D]">
-                <CreditCard className="w-4 h-4 text-[#FF5C00]" />
-                <span>Test payment details (demo mode)</span>
-              </div>
-              <p className="text-xs text-[#5C6963] tabular-nums">
-                Card: {TEST_PAYMENT_CARD.cardNumber} · Exp {TEST_PAYMENT_CARD.expiry} · CVC {TEST_PAYMENT_CARD.cvc}
-              </p>
+          {/* Card Header */}
+          <div className="flex items-center justify-between px-6 py-4 bg-[#FAF9F6] border-b border-[#ECE8DF]">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[#1D1D1D] text-white flex items-center justify-center shrink-0">
+                <CreditCard className="w-4 h-4" />
+              </span>
+              <h2 className="text-sm font-bold tracking-[-0.01em] text-[#1D1D1D]">
+                Payment Details
+              </h2>
             </div>
-            <button
-              type="button"
-              disabled={isProcessing}
-              onClick={() => {
-                prefillTestCard();
-                setErrors({});
-              }}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1D1D1D]/[0.06] hover:bg-[#1D1D1D]/[0.12] text-xs font-semibold text-[#1D1D1D] transition-colors shrink-0 disabled:opacity-50"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#FF5C00]" />
-              <span>Fill test card</span>
-            </button>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C6963]">
+              <Lock className="w-3.5 h-3.5 text-[#1D1D1D]" />
+              <span>Demo mode</span>
+            </span>
           </div>
 
-          <div className="space-y-4">
-            {/* Cardholder Name */}
-            <div className="space-y-1.5">
-              <label
-                htmlFor="cardholderName"
-                className="block text-base font-semibold text-[#1D1D1D]"
-              >
-                Name on card
-              </label>
-              <input
-                id="cardholderName"
-                type="text"
-                disabled={isProcessing}
-                value={paymentDetails.cardholderName}
-                onChange={(e) => {
-                  updatePaymentDetails({ cardholderName: e.target.value });
-                  clearError("cardholderName");
-                }}
-                placeholder="Alex Morgan"
-                aria-invalid={!!errors.cardholderName}
-                className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 disabled:bg-[#FAF8F4] ${
-                  errors.cardholderName
-                    ? "border-rose-500"
-                    : "border-[#D9D3C7] focus:border-[#1D1D1D]"
-                }`}
-              />
-              {errors.cardholderName && (
-                <p role="alert" className="text-xs font-medium text-rose-600">
-                  {errors.cardholderName}
+          <div className="p-6 sm:p-7 space-y-6">
+            {/* Clearly Labelled Test Payment Banner */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#FAF9F6] border border-[#E2DDD2]">
+              <div className="space-y-0.5">
+                <p className="text-xs font-bold text-[#1D1D1D]">
+                  Test payment details
                 </p>
-              )}
+                <p className="text-xs text-[#5C6963] tabular-nums">
+                  Card {TEST_PAYMENT_CARD.cardNumber} · Exp {TEST_PAYMENT_CARD.expiry} · CVC {TEST_PAYMENT_CARD.cvc}
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={isProcessing}
+                onClick={() => {
+                  prefillTestCard();
+                  setErrors({});
+                }}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full border border-[#D8D3C8] bg-white hover:border-[#1D1D1D] text-xs font-semibold text-[#1D1D1D] transition-colors shrink-0 disabled:opacity-50"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#FF5C00]" />
+                <span>Fill test card</span>
+              </button>
             </div>
 
-            {/* Card Number */}
-            <div className="space-y-1.5">
-              <label
-                htmlFor="cardNumber"
-                className="block text-base font-semibold text-[#1D1D1D]"
-              >
-                Test card number
-              </label>
-              <input
-                id="cardNumber"
-                type="text"
-                inputMode="numeric"
-                disabled={isProcessing}
-                value={paymentDetails.cardNumber}
-                onChange={(e) => {
-                  updatePaymentDetails({ cardNumber: e.target.value });
-                  clearError("cardNumber");
-                }}
-                placeholder="4242 4242 4242 4242"
-                aria-invalid={!!errors.cardNumber}
-                className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 disabled:bg-[#FAF8F4] ${
-                  errors.cardNumber
-                    ? "border-rose-500"
-                    : "border-[#D9D3C7] focus:border-[#1D1D1D]"
-                }`}
-              />
-              {errors.cardNumber && (
-                <p role="alert" className="text-xs font-medium text-rose-600">
-                  {errors.cardNumber}
-                </p>
-              )}
-            </div>
-
-            {/* Expiry, CVC & Postcode */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="space-y-4">
+              {/* Cardholder Name */}
               <div className="space-y-1.5">
                 <label
-                  htmlFor="expiry"
-                  className="block text-base font-semibold text-[#1D1D1D]"
+                  htmlFor="cardholderName"
+                  className="block text-sm font-bold text-[#1D1D1D]"
                 >
-                  Expiry (MM/YY)
+                  Name on card
                 </label>
                 <input
-                  id="expiry"
+                  id="cardholderName"
                   type="text"
                   disabled={isProcessing}
-                  value={paymentDetails.expiry}
+                  value={paymentDetails.cardholderName}
                   onChange={(e) => {
-                    updatePaymentDetails({ expiry: e.target.value });
-                    clearError("expiry");
+                    updatePaymentDetails({ cardholderName: e.target.value });
+                    clearError("cardholderName");
                   }}
-                  placeholder="12/28"
-                  aria-invalid={!!errors.expiry}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 disabled:bg-[#FAF8F4] ${
-                    errors.expiry
+                  placeholder="Alex Morgan"
+                  aria-invalid={!!errors.cardholderName}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#1D1D1D] placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 disabled:bg-[#FAF8F4] ${
+                    errors.cardholderName
                       ? "border-rose-500"
-                      : "border-[#D9D3C7] focus:border-[#1D1D1D]"
+                      : "border-[#D8D3C8] focus:border-[#1D1D1D]"
                   }`}
                 />
-                {errors.expiry && (
+                {errors.cardholderName && (
                   <p role="alert" className="text-xs font-medium text-rose-600">
-                    {errors.expiry}
+                    {errors.cardholderName}
                   </p>
                 )}
               </div>
 
+              {/* Card Number */}
               <div className="space-y-1.5">
                 <label
-                  htmlFor="cvc"
-                  className="block text-base font-semibold text-[#1D1D1D]"
+                  htmlFor="cardNumber"
+                  className="block text-sm font-bold text-[#1D1D1D]"
                 >
-                  CVC
+                  Test card number
                 </label>
                 <input
-                  id="cvc"
+                  id="cardNumber"
                   type="text"
                   inputMode="numeric"
                   disabled={isProcessing}
-                  value={paymentDetails.cvc}
+                  value={paymentDetails.cardNumber}
                   onChange={(e) => {
-                    updatePaymentDetails({ cvc: e.target.value });
-                    clearError("cvc");
+                    updatePaymentDetails({ cardNumber: e.target.value });
+                    clearError("cardNumber");
                   }}
-                  placeholder="424"
-                  aria-invalid={!!errors.cvc}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 disabled:bg-[#FAF8F4] ${
-                    errors.cvc
+                  placeholder="4242 4242 4242 4242"
+                  aria-invalid={!!errors.cardNumber}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#1D1D1D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 disabled:bg-[#FAF8F4] ${
+                    errors.cardNumber
                       ? "border-rose-500"
-                      : "border-[#D9D3C7] focus:border-[#1D1D1D]"
+                      : "border-[#D8D3C8] focus:border-[#1D1D1D]"
                   }`}
                 />
-                {errors.cvc && (
+                {errors.cardNumber && (
                   <p role="alert" className="text-xs font-medium text-rose-600">
-                    {errors.cvc}
+                    {errors.cardNumber}
                   </p>
                 )}
               </div>
 
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="billingPostcode"
-                  className="block text-base font-semibold text-[#1D1D1D]"
-                >
-                  Billing postcode
-                </label>
-                <input
-                  id="billingPostcode"
-                  type="text"
-                  disabled={isProcessing}
-                  value={paymentDetails.billingPostcode}
-                  onChange={(e) => {
-                    updatePaymentDetails({ billingPostcode: e.target.value });
-                    clearError("billingPostcode");
-                  }}
-                  placeholder="BS1 4QA"
-                  aria-invalid={!!errors.billingPostcode}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] uppercase placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 disabled:bg-[#FAF8F4] ${
-                    errors.billingPostcode
-                      ? "border-rose-500"
-                      : "border-[#D9D3C7] focus:border-[#1D1D1D]"
-                  }`}
-                />
-                {errors.billingPostcode && (
-                  <p role="alert" className="text-xs font-medium text-rose-600">
-                    {errors.billingPostcode}
-                  </p>
-                )}
+              {/* Expiry, CVC & Postcode */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="expiry"
+                    className="block text-sm font-bold text-[#1D1D1D]"
+                  >
+                    Expiry (MM/YY)
+                  </label>
+                  <input
+                    id="expiry"
+                    type="text"
+                    disabled={isProcessing}
+                    value={paymentDetails.expiry}
+                    onChange={(e) => {
+                      updatePaymentDetails({ expiry: e.target.value });
+                      clearError("expiry");
+                    }}
+                    placeholder="12/28"
+                    aria-invalid={!!errors.expiry}
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#1D1D1D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 disabled:bg-[#FAF8F4] ${
+                      errors.expiry
+                        ? "border-rose-500"
+                        : "border-[#D8D3C8] focus:border-[#1D1D1D]"
+                    }`}
+                  />
+                  {errors.expiry && (
+                    <p role="alert" className="text-xs font-medium text-rose-600">
+                      {errors.expiry}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="cvc"
+                    className="block text-sm font-bold text-[#1D1D1D]"
+                  >
+                    CVC
+                  </label>
+                  <input
+                    id="cvc"
+                    type="text"
+                    inputMode="numeric"
+                    disabled={isProcessing}
+                    value={paymentDetails.cvc}
+                    onChange={(e) => {
+                      updatePaymentDetails({ cvc: e.target.value });
+                      clearError("cvc");
+                    }}
+                    placeholder="424"
+                    aria-invalid={!!errors.cvc}
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#1D1D1D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 disabled:bg-[#FAF8F4] ${
+                      errors.cvc
+                        ? "border-rose-500"
+                        : "border-[#D8D3C8] focus:border-[#1D1D1D]"
+                    }`}
+                  />
+                  {errors.cvc && (
+                    <p role="alert" className="text-xs font-medium text-rose-600">
+                      {errors.cvc}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="billingPostcode"
+                    className="block text-sm font-bold text-[#1D1D1D]"
+                  >
+                    Billing postcode
+                  </label>
+                  <input
+                    id="billingPostcode"
+                    type="text"
+                    disabled={isProcessing}
+                    value={paymentDetails.billingPostcode}
+                    onChange={(e) => {
+                      updatePaymentDetails({ billingPostcode: e.target.value });
+                      clearError("billingPostcode");
+                    }}
+                    placeholder="BS1 4QA"
+                    aria-invalid={!!errors.billingPostcode}
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#1D1D1D] uppercase placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 disabled:bg-[#FAF8F4] ${
+                      errors.billingPostcode
+                        ? "border-rose-500"
+                        : "border-[#D8D3C8] focus:border-[#1D1D1D]"
+                    }`}
+                  />
+                  {errors.billingPostcode && (
+                    <p role="alert" className="text-xs font-medium text-rose-600">
+                      {errors.billingPostcode}
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="pt-2 space-y-3">
-            <button
-              type="submit"
-              disabled={isProcessing}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-70 disabled:cursor-not-allowed text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
-            >
-              {isProcessing ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Processing payment...</span>
-                </>
-              ) : isFailed ? (
-                <>
-                  <RefreshCw className="w-4 h-4" />
-                  <span>Retry payment · £{monthlyPrice} due today</span>
-                </>
-              ) : (
-                <>
-                  <Lock className="w-4 h-4" />
-                  <span>Pay £{monthlyPrice} &amp; activate policy</span>
-                </>
-              )}
-            </button>
+            <div className="pt-2 space-y-3">
+              <button
+                type="submit"
+                disabled={isProcessing}
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-70 disabled:cursor-not-allowed text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2"
+              >
+                {isProcessing ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Processing payment...</span>
+                  </>
+                ) : isFailed ? (
+                  <>
+                    <RefreshCw className="w-4 h-4" />
+                    <span>Retry payment · £{monthlyPrice} due today</span>
+                  </>
+                ) : (
+                  <>
+                    <Lock className="w-4 h-4" />
+                    <span>Pay £{monthlyPrice} &amp; activate policy</span>
+                  </>
+                )}
+              </button>
 
-            <p className="flex items-center justify-center gap-1.5 text-xs text-[#5C6963]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#1D1D1D]" />
-              <span>Simulated checkout · Protected against duplicate charges</span>
-            </p>
+              <p className="flex items-center justify-center gap-1.5 text-xs text-[#5C6963]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#1D1D1D]" />
+                <span>Simulated checkout · Protected against duplicate charges</span>
+              </p>
+            </div>
           </div>
         </form>
 
         {/* Right Column: Sticky Order Summary */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-white rounded-3xl border border-[#E6E1D6] p-6 shadow-xs space-y-5">
-          <div className="flex items-center justify-between border-b border-[#F1EDE4] pb-4">
-            <div>
-              <h2 className="text-base font-semibold text-[#1D1D1D]">
-                Payment summary
-              </h2>
-              <p className="text-xs text-[#5C6963] mt-0.5">
-                {answers.businessName || "Willow Bakery"} · {answers.employees ?? 4} employees
-              </p>
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-white rounded-2xl border border-[#E2DDD2] shadow-sm overflow-hidden">
+          <div className="flex items-center justify-between px-6 py-4 bg-[#FAF9F6] border-b border-[#ECE8DF]">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[#FFF3EC] text-[#FF5C00] flex items-center justify-center shrink-0">
+                <ReceiptText className="w-4 h-4" />
+              </span>
+              <div>
+                <h2 className="text-sm font-bold tracking-[-0.01em] text-[#1D1D1D]">
+                  Payment Summary
+                </h2>
+                <p className="text-xs text-[#5C6963]">
+                  Quote {quoteId || "QTE-WB-2026"}
+                </p>
+              </div>
             </div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1D1D1D]/10 text-[#1D1D1D] text-[11px] font-semibold">
-              <CheckCircle2 className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+              <CheckCircle2 className="w-3 h-3" />
               <span>Accepted</span>
             </span>
           </div>
 
-          <dl className="space-y-3 text-sm">
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#5C6963]">First monthly payment</dt>
-              <dd className="font-medium text-[#16221D] tabular-nums">
-                £{monthlyPrice}
-              </dd>
+          <div className="p-6 space-y-5">
+            <div className="pb-4 border-b border-[#F1EDE4]">
+              <p className="text-sm font-bold text-[#1D1D1D]">
+                {answers.businessName || "Willow Bakery"}
+              </p>
+              <p className="text-xs text-[#5C6963] mt-0.5">
+                {employeeCount} {employeeCount === 1 ? "employee" : "employees"} · Starts {startLabel}
+              </p>
             </div>
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#5C6963]">Additional fees</dt>
-              <dd className="font-medium text-[#1D1D1D] tabular-nums">£0</dd>
-            </div>
-            <div className="flex justify-between gap-2 pt-3 border-t border-[#F1EDE4] text-base">
-              <dt className="font-semibold text-[#1D1D1D]">Due today</dt>
-              <dd className="font-semibold text-[#1D1D1D] tabular-nums">
-                £{monthlyPrice}
-              </dd>
-            </div>
-          </dl>
 
-          <div className="p-4 rounded-2xl bg-[#FAF8F4] border border-[#E6E1D6] space-y-2 text-xs text-[#5C6963]">
-            <p className="text-[#16221D] font-medium tabular-nums">
-              Then 11 equal monthly payments of £{monthlyPrice} (£{annualTotal} total).
-            </p>
-            <p>
-              Cover period: {COVER_DETAILS.startDateLabel} to {COVER_DETAILS.endDateLabel}.
-            </p>
-            <p>
-              Includes {COVER_DETAILS.publicLiabilityLimit} Public Liability and{" "}
-              {COVER_DETAILS.businessEquipmentLimit} Business Equipment ({COVER_DETAILS.equipmentExcess}).{" "}
-              {COVER_DETAILS.exclusion} excluded.
-            </p>
+            <dl className="space-y-3 text-sm">
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#5C6963]">First monthly payment</dt>
+                <dd className="font-semibold text-[#1D1D1D] tabular-nums">
+                  £{monthlyPrice}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt className="text-[#5C6963]">Instalment fees</dt>
+                <dd className="font-semibold text-[#1D1D1D] tabular-nums">£0</dd>
+              </div>
+              <div className="flex justify-between items-baseline gap-2 pt-3 border-t border-[#F1EDE4]">
+                <dt className="text-base font-bold text-[#1D1D1D]">Due today</dt>
+                <dd className="text-2xl font-extrabold text-[#1D1D1D] tabular-nums">
+                  £{monthlyPrice}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="p-4 rounded-xl bg-[#FAF9F6] border border-[#ECE8DF] space-y-2 text-xs text-[#5C6963] leading-relaxed">
+              <p className="text-[#1D1D1D] font-semibold tabular-nums">
+                Then 11 monthly payments of £{monthlyPrice} · £{annualTotal.toLocaleString("en-GB")} annual total
+              </p>
+              <p>
+                Cover period: {startLabel} to {endLabel}.
+              </p>
+              <p>
+                Includes {includedCovers.join(" and ")}. {COVER_DETAILS.exclusion} excluded.
+              </p>
+            </div>
           </div>
         </aside>
       </div>
