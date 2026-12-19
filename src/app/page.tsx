@@ -19,36 +19,34 @@ export default function QuoteWizardPage() {
 
   if (!mounted) {
     return (
-      <div className="max-w-2xl mx-auto">
-        <div className="bg-white rounded-3xl border border-[#E6E1D6] p-6 sm:p-10 shadow-sm animate-pulse space-y-6">
-          <div className="h-4 w-32 bg-[#ECE8DF] rounded" />
-          <div className="h-8 w-3/4 bg-[#ECE8DF] rounded" />
-          <div className="h-12 w-full bg-[#F5F2EB] rounded-xl" />
-          <div className="h-40 w-full bg-[#F5F2EB] rounded-xl" />
+      <div className="max-w-2xl mx-auto pt-6 animate-pulse space-y-6">
+        <div className="h-9 w-2/3 bg-[#EAE5DB] rounded-lg" />
+        <div className="grid grid-cols-3 gap-4">
+          <div className="h-28 bg-white rounded-2xl border border-[#E6E1D6]" />
+          <div className="h-28 bg-white rounded-2xl border border-[#E6E1D6]" />
+          <div className="h-28 bg-white rounded-2xl border border-[#E6E1D6]" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <div className="bg-white rounded-3xl border border-[#E6E1D6] p-6 sm:p-10 shadow-sm">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentStep}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-          >
-            {currentStep === 1 && <Step1Activity />}
-            {currentStep === 2 && <Step2Details />}
-            {currentStep === 3 && <Step3Cover />}
-            {currentStep === 4 && <Step4Questionnaire />}
-            {currentStep === 5 && <Step5Summary />}
-          </motion.div>
-        </AnimatePresence>
-      </div>
+    <div className="max-w-2xl mx-auto pt-2 sm:pt-6 pb-12">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentStep}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {currentStep === 1 && <Step1Activity />}
+          {currentStep === 2 && <Step2Details />}
+          {currentStep === 3 && <Step3Cover />}
+          {currentStep === 4 && <Step4Questionnaire />}
+          {currentStep === 5 && <Step5Summary />}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

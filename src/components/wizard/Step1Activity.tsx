@@ -1,15 +1,65 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, Search, CheckCircle2, AlertCircle, Store } from "lucide-react";
+import {
+  UtensilsCrossed,
+  ShoppingBag,
+  Coffee,
+  Croissant,
+  Truck,
+  LayoutGrid,
+  Search,
+  AlertCircle,
+  Check,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { useHearthStore } from "@/lib/store";
 import { step1Schema } from "@/lib/schema";
 
-const SUGGESTED_ACTIVITIES = [
+const INDUSTRIES = [
+  {
+    id: "food-bev",
+    label: "Food & Beverage",
+    icon: UtensilsCrossed,
+    defaultActivity: "Retail bakery selling bread, cakes and pastries",
+  },
+  {
+    id: "bakery",
+    label: "Bakery & Patisserie",
+    icon: Croissant,
+    defaultActivity: "Retail bakery selling bread, cakes and pastries",
+  },
+  {
+    id: "cafe",
+    label: "Café & Coffee Shop",
+    icon: Coffee,
+    defaultActivity: "Artisan café serving coffee and baked goods",
+  },
+  {
+    id: "retail",
+    label: "Retail & Shops",
+    icon: ShoppingBag,
+    defaultActivity: "Independent retail shop",
+  },
+  {
+    id: "catering",
+    label: "Catering & Events",
+    icon: Truck,
+    defaultActivity: "Event catering and mobile food service",
+  },
+  {
+    id: "more",
+    label: "More Industries",
+    icon: LayoutGrid,
+    defaultActivity: "",
+  },
+];
+
+const QUICK_TRADES = [
   "Retail bakery selling bread, cakes and pastries",
   "Artisan café with on-premises seating",
   "Wholesale bakery supplying local shops",
-  "Patisserie and custom cake studio",
 ];
 
 export function Step1Activity() {
@@ -17,7 +67,18 @@ export function Step1Activity() {
   const updateAnswers = useHearthStore((s) => s.updateAnswers);
   const setCurrentStep = useHearthStore((s) => s.setCurrentStep);
 
+  const [selectedIndustry, setSelectedIndustry] = useState<string | null>(
+    answers.businessActivity ? "bakery" : null
+  );
   const [error, setError] = useState<string | null>(null);
+
+  const handleIndustryClick = (ind: (typeof INDUSTRIES)[number]) => {
+    setSelectedIndustry(ind.id);
+    if (ind.defaultActivity) {
+      updateAnswers({ businessActivity: ind.defaultActivity });
+      setError(null);
+    }
+  };
 
   const handleContinue = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +87,9 @@ export function Step1Activity() {
     });
 
     if (!result.success) {
-      setError(result.error.issues[0]?.message ?? "Please enter your business activity.");
+      setError(
+        result.error.issues[0]?.message ?? "Please describe your business activity."
+      );
       return;
     }
 
@@ -36,29 +99,68 @@ export function Step1Activity() {
 
   return (
     <form onSubmit={handleContinue} noValidate className="space-y-8">
+      {/* Bold, open headline */}
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#D96B27]">
-          <Store className="w-3.5 h-3.5" />
-          <span>Step 1 of 5 · Business Activity</span>
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#11382C]">
-          What does your business do?
+        <h1 className="text-3xl sm:text-[34px] font-semibold tracking-tight text-[#11382C] leading-tight">
+          Let&apos;s get you covered!
         </h1>
-        <p className="text-sm sm:text-base text-[#5C6963]">
-          Tell us your main trade so we can tailor your cover and pricing. No account needed.
+        <p className="text-base text-[#5C6963]">
+          What industry best fits your business?
         </p>
       </div>
 
-      {/* Main activity input */}
-      <div className="space-y-2">
+      {/* 2x3 Tactile Icon Grid (ERGO NEXT rhythm) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+        {INDUSTRIES.map((ind) => {
+          const Icon = ind.icon;
+          const isSelected = selectedIndustry === ind.id;
+
+          return (
+            <button
+              key={ind.id}
+              type="button"
+              onClick={() => handleIndustryClick(ind)}
+              aria-pressed={isSelected}
+              className={`group relative flex flex-col items-center justify-center gap-3 px-4 py-6 rounded-2xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2 ${
+                isSelected
+                  ? "bg-white border-[#11382C] ring-1 ring-[#11382C] shadow-md"
+                  : "bg-white border-[#DDD7CB] hover:border-[#11382C]/50 hover:shadow-sm"
+              }`}
+            >
+              {isSelected && (
+                <span className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-[#11382C] text-white flex items-center justify-center">
+                  <Check className="w-3 h-3 stroke-[3]" />
+                </span>
+              )}
+              <Icon
+                className={`w-7 h-7 stroke-[1.6] transition-colors ${
+                  isSelected
+                    ? "text-[#11382C]"
+                    : "text-[#16221D] group-hover:text-[#11382C]"
+                }`}
+              />
+              <span
+                className={`text-sm font-semibold text-center leading-snug ${
+                  isSelected ? "text-[#11382C]" : "text-[#16221D]"
+                }`}
+              >
+                {ind.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Searchable Business Activity Input */}
+      <div className="space-y-2.5">
         <label
           htmlFor="businessActivity"
           className="block text-sm font-medium text-[#16221D]"
         >
-          Primary business activity
+          Your specific business activity:
         </label>
         <div className="relative">
-          <Search className="w-4 h-4 text-[#5C6963] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#5C6963] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             id="businessActivity"
             type="text"
@@ -70,18 +172,54 @@ export function Step1Activity() {
             placeholder="e.g. Retail bakery selling bread, cakes and pastries"
             aria-invalid={!!error}
             aria-describedby={error ? "activity-error" : undefined}
-            className={`w-full pl-10 pr-4 py-3 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] transition-all focus:outline-none focus:ring-2 focus:ring-[#11382C]/20 ${
+            className={`w-full pl-11 pr-10 py-3.5 rounded-xl bg-white border text-sm text-[#16221D] placeholder:text-[#8E9994] shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${
               error
                 ? "border-rose-500 focus:border-rose-500"
-                : "border-[#D9D3C7] focus:border-[#11382C]"
+                : "border-[#D5CFC2] focus:border-[#11382C]"
             }`}
           />
+          {answers.businessActivity && (
+            <button
+              type="button"
+              onClick={() => updateAnswers({ businessActivity: "" })}
+              aria-label="Clear activity"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8E9994] hover:text-[#16221D] hover:bg-[#FAF8F4]"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
+
+        {/* Quick-select trade chips */}
+        <div className="flex flex-wrap gap-2 pt-1">
+          {QUICK_TRADES.map((trade) => {
+            const active = answers.businessActivity === trade;
+            return (
+              <button
+                key={trade}
+                type="button"
+                onClick={() => {
+                  updateAnswers({ businessActivity: trade });
+                  setSelectedIndustry("bakery");
+                  setError(null);
+                }}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                  active
+                    ? "bg-[#11382C] text-white border-[#11382C]"
+                    : "bg-white text-[#5C6963] border-[#E0DACD] hover:border-[#11382C]/40 hover:text-[#16221D]"
+                }`}
+              >
+                {trade}
+              </button>
+            );
+          })}
+        </div>
+
         {error && (
           <p
             id="activity-error"
             role="alert"
-            className="flex items-center gap-1.5 text-xs font-medium text-rose-600"
+            className="flex items-center gap-1.5 text-xs font-medium text-rose-600 pt-1"
           >
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{error}</span>
@@ -89,47 +227,18 @@ export function Step1Activity() {
         )}
       </div>
 
-      {/* Tactile quick-select rows */}
-      <div className="space-y-2.5">
-        <span className="block text-xs font-medium uppercase tracking-wider text-[#5C6963]">
-          Common food &amp; bakery trades
-        </span>
-        <div className="divide-y divide-[#E6E1D6] border border-[#E6E1D6] rounded-xl bg-white overflow-hidden">
-          {SUGGESTED_ACTIVITIES.map((activity) => {
-            const isSelected = answers.businessActivity === activity;
-            return (
-              <button
-                key={activity}
-                type="button"
-                onClick={() => {
-                  updateAnswers({ businessActivity: activity });
-                  setError(null);
-                }}
-                className={`w-full flex items-center justify-between px-4 py-3.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#11382C] ${
-                  isSelected
-                    ? "bg-[#11382C]/[0.04] text-[#11382C] font-medium"
-                    : "text-[#16221D] hover:bg-[#FAF8F4]"
-                }`}
-              >
-                <span>{activity}</span>
-                {isSelected ? (
-                  <CheckCircle2 className="w-4 h-4 text-[#11382C] shrink-0" />
-                ) : (
-                  <span className="w-4 h-4 rounded-full border border-[#CFC8BA] shrink-0" />
-                )}
-              </button>
-            );
-          })}
+      {/* Footer Row: Trust microcopy + Pill Continue Button */}
+      <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-2 text-xs text-[#5C6963]">
+          <ShieldCheck className="w-4 h-4 text-[#11382C] shrink-0" />
+          <span>No account required · Progress auto-saved in your browser.</span>
         </div>
-      </div>
 
-      <div className="pt-2 flex items-center justify-end">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#11382C] hover:bg-[#0B261E] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+          className="w-full sm:w-auto px-9 py-3.5 rounded-full bg-[#11382C] hover:bg-[#0B261E] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
         >
-          <span>Continue</span>
-          <ArrowRight className="w-4 h-4" />
+          Continue
         </button>
       </div>
     </form>
