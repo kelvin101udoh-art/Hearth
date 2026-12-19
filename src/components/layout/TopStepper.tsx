@@ -46,28 +46,28 @@ export function TopStepper() {
             <li key={stage.id} className="flex items-center">
               <div className="flex flex-col items-center relative">
                 <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold transition-colors ${
+                  className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors ${
                     isCompleted
                       ? "bg-[#11382C] text-white"
                       : isCurrent
                       ? "bg-[#FDF3EC] text-[#D96B27] ring-2 ring-[#D96B27]"
-                      : "bg-white text-[#6B7280] border border-[#D1D5DB]"
+                      : "bg-white text-[#374151] border-[1.5px] border-[#9CA3AF]"
                   }`}
                   aria-current={isCurrent ? "step" : undefined}
                 >
                   {isCompleted ? (
-                    <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                    <Check className="w-4 h-4 stroke-[2.75]" />
                   ) : (
                     stage.id
                   )}
                 </div>
                 <span
-                  className={`mt-1.5 text-[11px] whitespace-nowrap ${
+                  className={`mt-1.5 text-xs whitespace-nowrap ${
                     isCurrent
-                      ? "text-[#D96B27] font-semibold"
+                      ? "text-[#D96B27] font-bold"
                       : isCompleted
-                      ? "text-[#11382C] font-medium"
-                      : "text-[#6B7280] font-medium"
+                      ? "text-[#11382C] font-semibold"
+                      : "text-[#4B5563] font-medium"
                   }`}
                 >
                   {stage.label}
@@ -76,10 +76,10 @@ export function TopStepper() {
 
               {!isLast && (
                 <div
-                  className={`w-12 lg:w-16 h-[2px] -mt-5 mx-1.5 transition-colors ${
+                  className={`w-14 lg:w-20 h-[1.5px] -mt-5 mx-1.5 transition-colors ${
                     allComplete || stage.id < activeStage
                       ? "bg-[#11382C]"
-                      : "bg-[#E5E7EB]"
+                      : "bg-[#9CA3AF]/60"
                   }`}
                   aria-hidden="true"
                 />

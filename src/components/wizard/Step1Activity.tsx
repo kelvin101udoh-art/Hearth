@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   UtensilsCrossed,
   ShoppingBag,
@@ -61,6 +61,7 @@ export function Step1Activity() {
   const updateAnswers = useHearthStore((s) => s.updateAnswers);
   const setCurrentStep = useHearthStore((s) => s.setCurrentStep);
 
+  const inputRef = useRef<HTMLInputElement>(null);
   const [selectedIndustry, setSelectedIndustry] = useState<string | null>(
     answers.businessActivity ? "bakery" : null
   );
@@ -68,9 +69,13 @@ export function Step1Activity() {
 
   const handleIndustryClick = (ind: (typeof INDUSTRIES)[number]) => {
     setSelectedIndustry(ind.id);
-    if (ind.defaultActivity) {
+    setError(null);
+
+    if (ind.id === "more") {
+      updateAnswers({ businessActivity: "" });
+      setTimeout(() => inputRef.current?.focus(), 0);
+    } else {
       updateAnswers({ businessActivity: ind.defaultActivity });
-      setError(null);
     }
   };
 
@@ -158,6 +163,7 @@ export function Step1Activity() {
         <div className="relative">
           <Search className="w-5 h-5 text-[#5C6963] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
+            ref={inputRef}
             id="businessActivity"
             type="text"
             value={answers.businessActivity}
@@ -165,7 +171,11 @@ export function Step1Activity() {
               updateAnswers({ businessActivity: e.target.value });
               if (error) setError(null);
             }}
-            placeholder="e.g. Retail bakery selling bread, cakes and pastries"
+            placeholder={
+              selectedIndustry === "more"
+                ? "Type your specific business activity..."
+                : "e.g. Retail bakery selling bread, cakes and pastries"
+            }
             aria-invalid={!!error}
             aria-describedby={error ? "activity-error" : undefined}
             className={`w-full pl-12 pr-11 py-3.5 rounded-xl bg-white border-[1.5px] text-base font-medium text-[#16221D] placeholder:text-[#8E9994] placeholder:font-normal shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${

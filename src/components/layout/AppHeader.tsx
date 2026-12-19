@@ -7,11 +7,11 @@ import { TopStepper } from "./TopStepper";
 
 export function AppHeader() {
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-[#E5E3DC] shadow-[0_1px_3px_rgba(17,56,44,0.04)] print-hidden">
+    <header className="sticky top-0 z-30 bg-white border-b border-[#E5E3DC] print-hidden">
       {/* Subtle 3px brand signature bar */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#11382C] via-[#11382C] to-[#D96B27]" />
 
-      <div className="w-full px-5 sm:px-10 py-3.5">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-14 py-4 sm:py-5">
         <div className="grid grid-cols-2 md:grid-cols-3 items-center gap-4">
           <div className="justify-self-start">
             <Link
@@ -23,8 +23,8 @@ export function AppHeader() {
             </Link>
           </div>
 
-          <div className="hidden md:block justify-self-center w-full max-w-md">
-            <Suspense fallback={<div className="h-11" />}>
+          <div className="hidden md:block justify-self-center w-full max-w-lg">
+            <Suspense fallback={<div className="h-12" />}>
               <TopStepper />
             </Suspense>
           </div>

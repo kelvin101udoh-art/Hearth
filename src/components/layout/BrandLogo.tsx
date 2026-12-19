@@ -12,11 +12,11 @@ export function BrandLogo({
   const isLight = variant === "light";
 
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
+    <div className="inline-flex items-center gap-3 select-none">
       {/* Hearth Shield + Arch SVG Mark */}
       <svg
-        width="38"
-        height="38"
+        width="42"
+        height="42"
         viewBox="0 0 32 32"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -31,12 +31,12 @@ export function BrandLogo({
           d="M11.2 22V15.4C11.2 12.75 13.35 10.6 16 10.6C18.65 10.6 20.8 12.75 20.8 15.4V22H18.1V15.5C18.1 14.34 17.16 13.4 16 13.4C14.84 13.4 13.9 14.34 13.9 15.5V22H11.2Z"
           fill={isLight ? "#11382C" : "#FFFFFF"}
         />
-        <circle cx="16" cy="18.6" r="2.1" fill="#D96B27" />
+        <circle cx="16" cy="18.6" r="2.2" fill="#D96B27" />
       </svg>
 
       <div className="flex flex-col justify-center leading-none">
         <span
-          className={`text-[24px] font-extrabold tracking-[-0.03em] ${
+          className={`text-[28px] font-black tracking-[-0.035em] ${
             isLight ? "text-white" : "text-[#11382C]"
           }`}
         >
