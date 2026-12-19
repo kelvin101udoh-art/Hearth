@@ -27,6 +27,10 @@ interface BusinessDirectoryEntry {
   businessAddress: string;
   premises: string;
   city: string;
+  streetLabel: string;
+  crossStreet: string;
+  pinX: number;
+  pinY: number;
 }
 
 const UK_BUSINESS_DIRECTORY: BusinessDirectoryEntry[] = [
@@ -36,6 +40,10 @@ const UK_BUSINESS_DIRECTORY: BusinessDirectoryEntry[] = [
     businessAddress: WILLOW_BAKERY_FIXTURE.businessAddress,
     premises: WILLOW_BAKERY_FIXTURE.premises,
     city: "Bristol, UK",
+    streetLabel: "Willow Ln",
+    crossStreet: "King St",
+    pinX: 370,
+    pinY: 82,
   },
   {
     id: "hart-flour",
@@ -43,6 +51,10 @@ const UK_BUSINESS_DIRECTORY: BusinessDirectoryEntry[] = [
     businessAddress: "18 North Street, Bedminster, Bristol, BS3 1HW",
     premises: "One leased bakery with ovens and counter display on site",
     city: "Bristol, UK",
+    streetLabel: "North St",
+    crossStreet: "Cannon St",
+    pinX: 295,
+    pinY: 74,
   },
   {
     id: "clifton-roastery",
@@ -50,6 +62,10 @@ const UK_BUSINESS_DIRECTORY: BusinessDirectoryEntry[] = [
     businessAddress: "42 Regent Street, Clifton, Bristol, BS8 4HG",
     premises: "Leased café unit with indoor seating and espresso machinery",
     city: "Bristol, UK",
+    streetLabel: "Regent St",
+    crossStreet: "Clifton Rd",
+    pinX: 430,
+    pinY: 78,
   },
   {
     id: "meadow-patisserie",
@@ -57,6 +73,10 @@ const UK_BUSINESS_DIRECTORY: BusinessDirectoryEntry[] = [
     businessAddress: "9 Gloucester Road, Bishopston, Bristol, BS7 8AA",
     premises: "High-street patisserie with cold storage and kitchen equipment",
     city: "Bristol, UK",
+    streetLabel: "Gloucester Rd",
+    crossStreet: "Ashley Down",
+    pinX: 345,
+    pinY: 90,
   },
   {
     id: "oakwood-deli",
@@ -64,6 +84,10 @@ const UK_BUSINESS_DIRECTORY: BusinessDirectoryEntry[] = [
     businessAddress: "105 Whiteladies Road, Bristol, BS8 2PB",
     premises: "Leased retail shop with chilled counters and prep kitchen",
     city: "Bristol, UK",
+    streetLabel: "Whiteladies Rd",
+    crossStreet: "Apsley Rd",
+    pinX: 405,
+    pinY: 70,
   },
 ];
 
@@ -492,57 +516,107 @@ export function Step2Details() {
               className="w-full h-full block"
               aria-hidden="true"
             >
-              {/* Base canvas */}
-              <rect width="740" height="160" fill="#F4F3EE" />
-              {/* Subtle park & green space */}
-              <path d="M0 0 H155 L130 70 H0 Z" fill="#E6EFE4" />
-              <rect x="530" y="96" width="145" height="64" rx="10" fill="#E6EFE4" />
-              {/* Subtle river curve */}
+              {/* Light mobile-map land base */}
+              <rect width="740" height="160" fill="#F3F4F1" />
+
+              {/* Soft parks & green zones */}
+              <path d="M0 0 H148 L124 62 H0 Z" fill="#DDEED8" />
+              <rect x="545" y="92" width="150" height="68" rx="12" fill="#DDEED8" />
+
+              {/* Soft river / waterway */}
               <path
-                d="M640 -10 C620 45, 675 95, 750 130"
-                stroke="#DCEAF5"
-                strokeWidth="22"
+                d="M650 -10 C628 45, 680 95, 752 132"
+                stroke="#C9E2F8"
+                strokeWidth="24"
                 fill="none"
               />
-              {/* City blocks */}
-              <rect x="180" y="16" width="84" height="36" rx="4" fill="#EAE7DE" />
-              <rect x="295" y="16" width="96" height="36" rx="4" fill="#EAE7DE" />
-              <rect x="420" y="16" width="90" height="36" rx="4" fill="#EAE7DE" />
-              <rect x="180" y="76" width="76" height="58" rx="4" fill="#EAE7DE" />
-              <rect x="415" y="76" width="94" height="58" rx="4" fill="#EAE7DE" />
-              {/* Secondary roads */}
+
+              {/* Subtle building footprints */}
+              <g fill="#E6E7E2">
+                <rect x="172" y="14" width="38" height="22" rx="3" />
+                <rect x="218" y="18" width="44" height="18" rx="3" />
+                <rect x="302" y="14" width="50" height="24" rx="3" />
+                <rect x="404" y="16" width="42" height="22" rx="3" />
+                <rect x="456" y="14" width="48" height="26" rx="3" />
+                <rect x="176" y="76" width="46" height="28" rx="3" />
+                <rect x="230" y="82" width="34" height="36" rx="3" />
+                <rect x="406" y="78" width="48" height="26" rx="3" />
+                <rect x="464" y="80" width="40" height="34" rx="3" />
+                <rect x="306" y="102" width="44" height="24" rx="3" />
+              </g>
+
+              {/* Fine residential streets (casing + white fill) */}
+              <g stroke="#DFE1DA" strokeWidth="6" fill="none" strokeLinecap="round">
+                <path d="M0 48 L740 48" />
+                <path d="M0 116 L740 116" />
+                <path d="M158 0 L158 160" />
+                <path d="M276 0 L276 160" />
+                <path d="M518 0 L518 160" />
+                <path d="M210 48 L210 160" />
+                <path d="M452 0 L452 116" />
+              </g>
+              <g stroke="#FFFFFF" strokeWidth="4.2" fill="none" strokeLinecap="round">
+                <path d="M0 48 L740 48" />
+                <path d="M0 116 L740 116" />
+                <path d="M158 0 L158 160" />
+                <path d="M276 0 L276 160" />
+                <path d="M518 0 L518 160" />
+                <path d="M210 48 L210 160" />
+                <path d="M452 0 L452 116" />
+              </g>
+
+              {/* Main phone-map arterial road passing through the pin (casing + warm cream fill) */}
               <path
-                d="M0 64 L740 64 M0 140 L740 140 M162 0 L162 160 M280 0 L280 160 M522 0 L522 160"
-                stroke="#FFFFFF"
-                strokeWidth="7"
-              />
-              {/* Primary avenue */}
-              <path
-                d="M370 0 L370 160 M240 0 L310 160"
-                stroke="#FFFFFF"
+                d={`M0 ${verifiedEntry.pinY} L740 ${verifiedEntry.pinY} M${verifiedEntry.pinX} 0 L${verifiedEntry.pinX} 160`}
+                stroke="#E5D5B5"
                 strokeWidth="12"
+                fill="none"
               />
               <path
-                d="M370 0 L370 160"
-                stroke="#F2E4D5"
-                strokeWidth="2"
-                strokeDasharray="6 6"
+                d={`M0 ${verifiedEntry.pinY} L740 ${verifiedEntry.pinY} M${verifiedEntry.pinX} 0 L${verifiedEntry.pinX} 160`}
+                stroke="#FFF7E6"
+                strokeWidth="9"
+                fill="none"
               />
-              {/* Street label */}
+
+              {/* Crisp street labels */}
               <text
-                x="384"
-                y="56"
-                fill="#8B887F"
-                fontSize="10"
+                x={verifiedEntry.pinX + 14}
+                y={verifiedEntry.pinY - 12}
+                fill="#5F6368"
+                fontSize="10.5"
+                fontWeight="700"
+                fontFamily="sans-serif"
+              >
+                {verifiedEntry.streetLabel}
+              </text>
+              <text
+                x={Math.max(166, verifiedEntry.pinX - 96)}
+                y={verifiedEntry.pinY + 18}
+                fill="#7A7F85"
+                fontSize="9.5"
                 fontWeight="600"
                 fontFamily="sans-serif"
               >
-                Willow Ln
+                {verifiedEntry.crossStreet}
               </text>
-              {/* Location pulse & pin */}
-              <circle cx="370" cy="84" r="24" fill="#FF5C00" fillOpacity="0.14" />
-              <circle cx="370" cy="84" r="11" fill="#FF5C00" fillOpacity="0.22" />
-              <circle cx="370" cy="84" r="6.5" fill="#FF5C00" stroke="#FFFFFF" strokeWidth="2.5" />
+
+              {/* Mobile-map location halo & pin */}
+              <circle
+                cx={verifiedEntry.pinX}
+                cy={verifiedEntry.pinY}
+                r="22"
+                fill="#FF5C00"
+                fillOpacity="0.14"
+              />
+              <circle
+                cx={verifiedEntry.pinX}
+                cy={verifiedEntry.pinY}
+                r="8"
+                fill="#FF5C00"
+                stroke="#FFFFFF"
+                strokeWidth="3"
+              />
             </svg>
             <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 border border-[#E6E1D6] text-xs font-bold text-[#1D1D1D] shadow-xs">
               We found your shop
