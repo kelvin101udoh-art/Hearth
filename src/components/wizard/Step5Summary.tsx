@@ -77,7 +77,7 @@ export function Step5Summary() {
           <CheckCircle2 className="w-3.5 h-3.5" />
           <span>Step 5 of 5 · Check Your Answers</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#11382C]">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#11382C]">
           Review your application
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -265,7 +265,7 @@ export function Step5Summary() {
           type="button"
           onClick={handleSubmit}
           disabled={isGenerating}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#11382C] hover:bg-[#0B261E] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#D96B27] hover:bg-[#BE591B] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
         >
           <span>Generate my quote</span>
           <ArrowRight className="w-4 h-4" />

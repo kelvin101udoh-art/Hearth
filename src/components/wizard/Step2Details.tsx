@@ -93,7 +93,7 @@ export function Step2Details() {
           <ArrowLeft className="w-4 h-4" />
           <span>Back to business activity</span>
         </button>
-        <h1 className="text-3xl font-semibold tracking-tight text-[#11382C]">
+        <h1 className="text-3xl font-bold tracking-[-0.025em] text-[#11382C]">
           Now, let&apos;s find your business.
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -334,7 +334,7 @@ export function Step2Details() {
       <div className="pt-2 flex items-center justify-end">
         <button
           type="submit"
-          className="w-full sm:w-auto px-9 py-3.5 rounded-full bg-[#11382C] hover:bg-[#0B261E] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+          className="w-full sm:w-auto px-9 py-3.5 rounded-full bg-[#D96B27] hover:bg-[#BE591B] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
         >
           Continue
         </button>

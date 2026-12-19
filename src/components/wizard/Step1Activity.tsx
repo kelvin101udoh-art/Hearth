@@ -99,9 +99,9 @@ export function Step1Activity() {
 
   return (
     <form onSubmit={handleContinue} noValidate className="space-y-8">
-      {/* Bold, open headline */}
+      {/* Bold editorial headline */}
       <div className="space-y-2">
-        <h1 className="text-3xl sm:text-[34px] font-semibold tracking-tight text-[#11382C] leading-tight">
+        <h1 className="text-3xl sm:text-[36px] font-bold tracking-[-0.025em] text-[#11382C] leading-tight">
           Let&apos;s get you covered!
         </h1>
         <p className="text-base text-[#5C6963]">
@@ -109,7 +109,7 @@ export function Step1Activity() {
         </p>
       </div>
 
-      {/* 2x3 Tactile Icon Grid (ERGO NEXT rhythm) */}
+      {/* 2x3 Tactile Icon Grid with tinted Forest/Amber icon badges */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
         {INDUSTRIES.map((ind) => {
           const Icon = ind.icon;
@@ -123,8 +123,8 @@ export function Step1Activity() {
               aria-pressed={isSelected}
               className={`group relative flex flex-col items-center justify-center gap-3 px-4 py-6 rounded-2xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2 ${
                 isSelected
-                  ? "bg-white border-[#11382C] ring-1 ring-[#11382C] shadow-md"
-                  : "bg-white border-[#DDD7CB] hover:border-[#11382C]/50 hover:shadow-sm"
+                  ? "bg-[#11382C]/[0.04] border-[#11382C] ring-1 ring-[#11382C] shadow-sm"
+                  : "bg-white border-[#E2DFD7] hover:border-[#11382C]/45 hover:shadow-md"
               }`}
             >
               {isSelected && (
@@ -132,13 +132,15 @@ export function Step1Activity() {
                   <Check className="w-3 h-3 stroke-[3]" />
                 </span>
               )}
-              <Icon
-                className={`w-7 h-7 stroke-[1.6] transition-colors ${
+              <div
+                className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
                   isSelected
-                    ? "text-[#11382C]"
-                    : "text-[#16221D] group-hover:text-[#11382C]"
+                    ? "bg-[#11382C] text-white"
+                    : "bg-[#FDF3EC] text-[#D96B27] group-hover:bg-[#11382C] group-hover:text-white"
                 }`}
-              />
+              >
+                <Icon className="w-6 h-6 stroke-[1.75]" />
+              </div>
               <span
                 className={`text-sm font-semibold text-center leading-snug ${
                   isSelected ? "text-[#11382C]" : "text-[#16221D]"
@@ -155,7 +157,7 @@ export function Step1Activity() {
       <div className="space-y-2.5">
         <label
           htmlFor="businessActivity"
-          className="block text-sm font-medium text-[#16221D]"
+          className="block text-sm font-semibold text-[#16221D]"
         >
           Your specific business activity:
         </label>
@@ -183,7 +185,7 @@ export function Step1Activity() {
               type="button"
               onClick={() => updateAnswers({ businessActivity: "" })}
               aria-label="Clear activity"
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8E9994] hover:text-[#16221D] hover:bg-[#FAF8F4]"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#8E9994] hover:text-[#16221D] hover:bg-[#F8F7F4]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -227,7 +229,7 @@ export function Step1Activity() {
         )}
       </div>
 
-      {/* Footer Row: Trust microcopy + Pill Continue Button */}
+      {/* Footer Row: Trust microcopy + Burnt Amber Signature Pill CTA */}
       <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-xs text-[#5C6963]">
           <ShieldCheck className="w-4 h-4 text-[#11382C] shrink-0" />
@@ -236,7 +238,7 @@ export function Step1Activity() {
 
         <button
           type="submit"
-          className="w-full sm:w-auto px-9 py-3.5 rounded-full bg-[#11382C] hover:bg-[#0B261E] text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+          className="w-full sm:w-auto px-9 py-3.5 rounded-full bg-[#D96B27] hover:bg-[#BE591B] text-white text-sm font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B27] focus-visible:ring-offset-2"
         >
           Continue
         </button>

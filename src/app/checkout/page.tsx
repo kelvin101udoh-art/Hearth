@@ -122,7 +122,7 @@ export default function CheckoutPage() {
           <span>Back to quote review</span>
         </button>
 
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#11382C]">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#11382C]">
           Demo checkout
         </h1>
         <p className="text-sm text-[#5C6963]">
@@ -355,7 +355,7 @@ export default function CheckoutPage() {
             <button
               type="submit"
               disabled={isProcessing}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#11382C] hover:bg-[#0B261E] disabled:opacity-70 disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#D96B27] hover:bg-[#BE591B] disabled:opacity-70 disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2"
             >
               {isProcessing ? (
                 <>

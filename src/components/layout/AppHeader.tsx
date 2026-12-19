@@ -7,8 +7,11 @@ import { TopStepper } from "./TopStepper";
 
 export function AppHeader() {
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-[#E5E7EB] shadow-[0_1px_2px_rgba(16,24,40,0.04)] print-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-4">
+    <header className="sticky top-0 z-30 bg-white border-b border-[#E5E3DC] shadow-[0_1px_3px_rgba(17,56,44,0.04)] print-hidden">
+      {/* Subtle 3px brand signature bar */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#11382C] via-[#11382C] to-[#D96B27]" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-3.5">
         <div className="grid grid-cols-2 md:grid-cols-3 items-center gap-4">
           <div className="justify-self-start">
             <Link
