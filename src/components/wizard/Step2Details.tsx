@@ -212,8 +212,17 @@ export function Step2Details() {
             value={answers.businessName}
             onFocus={() => setShowSuggestions(true)}
             onChange={(e) => {
-              updateAnswers({ businessName: e.target.value });
-              setVerifiedEntry(null);
+              const val = e.target.value;
+              if (verifiedEntry) {
+                updateAnswers({
+                  businessName: val,
+                  premises: "",
+                  businessAddress: "",
+                });
+                setVerifiedEntry(null);
+              } else {
+                updateAnswers({ businessName: val });
+              }
               setShowSuggestions(true);
               clearFieldError("businessName");
             }}
