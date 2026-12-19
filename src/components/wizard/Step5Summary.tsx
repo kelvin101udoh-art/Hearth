@@ -50,9 +50,12 @@ export function Step5Summary() {
   const formattedEquipment = formatGbp(answers.equipmentCoverAmount || "15000");
   const formattedTurnover = formatGbp(answers.annualTurnover);
   const formattedStartDate = formatLongUkDate(answers.coverStartDate);
+  const plLimitNumeric = Number(answers.publicLiabilityLimit || "1000000");
+  const formattedPlLimit = `Up to £${plLimitNumeric.toLocaleString("en-GB")}`;
+  const shortPlLimit = `£${plLimitNumeric / 1000000}M Public Liability`;
 
   const coverSummaryText = [
-    answers.coverPublicLiability ? "£1M Public Liability" : null,
+    answers.coverPublicLiability ? shortPlLimit : null,
     answers.coverBusinessEquipment ? `${formattedEquipment} Equipment` : null,
   ]
     .filter(Boolean)
@@ -230,7 +233,7 @@ export function Step5Summary() {
               <dt className="text-[#5C6963]">Public liability</dt>
               <dd className="sm:col-span-2 font-medium text-[#16221D]">
                 {answers.coverPublicLiability
-                  ? COVER_DETAILS.publicLiabilityLimit
+                  ? formattedPlLimit
                   : "Not included"}
               </dd>
             </div>

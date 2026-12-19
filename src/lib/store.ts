@@ -32,6 +32,7 @@ export interface ApplicationAnswers {
   previousClaims: string;
   equipmentCoverAmount: string;
   coverStartDate: string;
+  publicLiabilityLimit?: string;
 }
 
 export interface PaymentDetails {
@@ -111,7 +112,14 @@ export function calculateMonthlyQuote(
     employeeOverride ?? answers.employees ?? parseNumeric(answers.employeesInput, 2)
   );
 
-  const plBase = answers.coverPublicLiability ? 33 : 0;
+  const plLimit = answers.publicLiabilityLimit || "1000000";
+  const plBase = answers.coverPublicLiability
+    ? plLimit === "5000000"
+      ? 51
+      : plLimit === "2000000"
+        ? 41
+        : 33
+    : 0;
 
   const equipmentValue = parseNumeric(answers.equipmentCoverAmount, 15000);
   const equipmentBase = answers.coverBusinessEquipment
@@ -147,6 +155,7 @@ const initialAnswers: ApplicationAnswers = {
   previousClaims: "None",
   equipmentCoverAmount: "15000",
   coverStartDate: getTodayIso(),
+  publicLiabilityLimit: "1000000",
 };
 
 const initialPaymentDetails: PaymentDetails = {

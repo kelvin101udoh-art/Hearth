@@ -61,7 +61,7 @@ export function Step4Questionnaire() {
   const setCurrentStep = useHearthStore((s) => s.setCurrentStep);
 
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [publicLiabilityLimit, setPublicLiabilityLimit] = useState("1000000");
+  const publicLiabilityLimit = answers.publicLiabilityLimit || "1000000";
 
   // Progressive disclosure state when "Yes, 1 or more" claims is selected
   const [claimCount, setClaimCount] = useState<"1" | "2" | "3+">("1");
@@ -471,7 +471,7 @@ export function Step4Questionnaire() {
                   <button
                     key={item.value}
                     type="button"
-                    onClick={() => setPublicLiabilityLimit(item.value)}
+                    onClick={() => updateAnswers({ publicLiabilityLimit: item.value })}
                     aria-pressed={selected}
                     className={`flex items-center justify-between sm:flex-col sm:items-start gap-1 px-4 py-3 rounded-xl border-[1.5px] text-left transition-all ${
                       selected
