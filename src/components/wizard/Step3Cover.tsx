@@ -40,7 +40,12 @@ export function Step3Cover() {
       <div className="relative space-y-2">
         <button
           type="button"
-          onClick={() => setCurrentStep(2)}
+          onClick={() => {
+            if (typeof window !== "undefined") {
+              window.sessionStorage.setItem("corgi_step2_substep", "contact");
+            }
+            setCurrentStep(2);
+          }}
           aria-label="Back to business details"
           className="mb-2 md:mb-0 md:absolute md:-left-16 md:top-1 inline-flex items-center justify-center w-12 h-11 rounded-full text-[#1D1D1D] hover:bg-black/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D]"
         >

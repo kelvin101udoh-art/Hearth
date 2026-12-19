@@ -122,7 +122,16 @@ export function Step2Details() {
   const updateAnswers = useHearthStore((s) => s.updateAnswers);
   const setCurrentStep = useHearthStore((s) => s.setCurrentStep);
 
-  const [subStep, setSubStep] = useState<"business" | "contact">("business");
+  const [subStep, setSubStep] = useState<"business" | "contact">(() => {
+    if (typeof window !== "undefined") {
+      const target = window.sessionStorage.getItem("corgi_step2_substep");
+      if (target === "contact") {
+        window.sessionStorage.removeItem("corgi_step2_substep");
+        return "contact";
+      }
+    }
+    return "business";
+  });
   const nameBoxRef = useRef<HTMLDivElement>(null);
   const addressBoxRef = useRef<HTMLDivElement>(null);
 
