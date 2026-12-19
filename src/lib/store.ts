@@ -217,7 +217,7 @@ export const useHearthStore = create<HearthState>()(
         if (state.quoteStatus === "generating") return false;
 
         set({ quoteStatus: "generating", quoteError: null });
-        await delay(1400);
+        await delay(2100);
 
         if (get().qaFlags.failGeneration) {
           set({

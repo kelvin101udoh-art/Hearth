@@ -52,8 +52,8 @@ export function Step5Summary() {
       return;
     }
     setLoadingStage(0);
-    const t1 = window.setTimeout(() => setLoadingStage(1), 450);
-    const t2 = window.setTimeout(() => setLoadingStage(2), 900);
+    const t1 = window.setTimeout(() => setLoadingStage(1), 650);
+    const t2 = window.setTimeout(() => setLoadingStage(2), 1350);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
@@ -97,32 +97,40 @@ export function Step5Summary() {
           </p>
         </div>
 
-        <div className="max-w-sm mx-auto text-left space-y-3 pt-2 border-t border-[#F1EDE4]">
-          {[
-            "Verifying business activity & premises",
-            `Applying ${coverSummaryText || "selected cover limits"}`,
-            "Calculating monthly rate",
-          ].map((label, idx) => {
-            const isDone = idx < loadingStage;
-            const isActive = idx === loadingStage;
-            return (
-              <div
-                key={label}
-                className={`flex items-center gap-3 text-sm font-medium transition-colors duration-200 ${
-                  isDone || isActive ? "text-[#1D1D1D]" : "text-[#9AA39E]"
-                }`}
-              >
-                {isDone ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                ) : isActive ? (
-                  <Loader2 className="w-4 h-4 text-[#FF5C00] animate-spin shrink-0" />
-                ) : (
-                  <span className="w-4 h-4 rounded-full border-[1.5px] border-[#D8D3C8] shrink-0" />
-                )}
-                <span>{label}</span>
-              </div>
-            );
-          })}
+                <div className="max-w-sm mx-auto space-y-4 pt-2 border-t border-[#F1EDE4]">
+          <div className="w-full h-1.5 rounded-full bg-[#EFECE4] overflow-hidden">
+            <div
+              className="h-full bg-[#FF5C00] rounded-full transition-all duration-500 ease-out"
+              style={{ width: loadingStage === 0 ? "32%" : loadingStage === 1 ? "68%" : "94%" }}
+            />
+          </div>
+          <div className="text-left space-y-3">
+            {[
+              "Verifying business activity & premises",
+              `Applying ${coverSummaryText || "selected cover limits"}`,
+              "Calculating monthly rate",
+            ].map((label, idx) => {
+              const isDone = idx < loadingStage;
+              const isActive = idx === loadingStage;
+              return (
+                <div
+                  key={label}
+                  className={`flex items-center gap-3 text-sm font-medium transition-colors duration-300 ${
+                    isDone || isActive ? "text-[#1D1D1D]" : "text-[#A0A8A3]"
+                  }`}
+                >
+                  {isDone ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  ) : isActive ? (
+                    <Loader2 className="w-4 h-4 text-[#FF5C00] animate-spin shrink-0" />
+                  ) : (
+                    <span className="w-4 h-4 rounded-full border-[1.5px] border-[#D8D3C8] shrink-0" />
+                  )}
+                  <span>{label}</span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     );
