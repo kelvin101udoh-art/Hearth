@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowLeft, ArrowRight, AlertCircle, ClipboardList } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { useHearthStore } from "@/lib/store";
 import { step4Schema } from "@/lib/schema";
 
@@ -64,15 +64,35 @@ export function Step4Questionnaire() {
 
   return (
     <form onSubmit={handleContinue} noValidate className="space-y-6">
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF5C00]">
-          <ClipboardList className="w-3.5 h-3.5" />
-          <span>Step 4 of 5 · Operations &amp; Team</span>
-        </div>
-        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.1] tracking-[-0.025em] text-[#1D1D1D]">
-          A few final details for your rate
+      {/* Header with wide hanging back arrow */}
+      <div className="relative space-y-2">
+        <button
+          type="button"
+          onClick={() => setCurrentStep(3)}
+          aria-label="Back to cover selection"
+          className="mb-2 md:mb-0 md:absolute md:-left-16 md:top-1 inline-flex items-center justify-center w-12 h-11 rounded-full text-[#1D1D1D] hover:bg-black/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D]"
+        >
+          <svg
+            width="34"
+            height="24"
+            viewBox="0 0 34 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M32 12H3M3 12L11.5 3.5M3 12L11.5 20.5"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] text-[#1D1D1D] leading-[1.1]">
+          A few final details for your rate.
         </h1>
-        <p className="text-sm text-[#5C6963]">
+        <p className="text-base sm:text-lg font-medium text-[#5C6963]">
           Your answers are saved automatically as you type. You can review and edit anything on the next screen.
         </p>
       </div>
@@ -80,7 +100,7 @@ export function Step4Questionnaire() {
       <div className="space-y-5">
         {/* Trading since & Annual turnover */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <label htmlFor="tradingSince" className="block text-base font-semibold text-[#1D1D1D]">
               Trading since (year)
             </label>
@@ -95,25 +115,25 @@ export function Step4Questionnaire() {
               }}
               placeholder="e.g. 2023"
               aria-invalid={!!errors.tradingSince}
-              className={`w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 ${
+              className={`w-full px-4 py-3.5 rounded-xl bg-white border-[1.5px] text-base font-medium text-[#1D1D1D] tabular-nums placeholder:text-[#8E9994] placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
                 errors.tradingSince
                   ? "border-rose-500"
-                  : "border-[#D9D3C7] focus:border-[#1D1D1D]"
+                  : "border-[#CFCBC2] focus:border-[#1D1D1D]"
               }`}
             />
             {errors.tradingSince && (
-              <p role="alert" className="text-xs font-medium text-rose-600">
+              <p role="alert" className="text-sm font-medium text-rose-600">
                 {errors.tradingSince}
               </p>
             )}
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <label htmlFor="annualTurnover" className="block text-base font-semibold text-[#1D1D1D]">
               Estimated annual turnover
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-[#5C6963]">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-base font-semibold text-[#5C6963]">
                 £
               </span>
               <input
@@ -127,15 +147,15 @@ export function Step4Questionnaire() {
                 }}
                 placeholder="180000"
                 aria-invalid={!!errors.annualTurnover}
-                className={`w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 ${
+                className={`w-full pl-9 pr-4 py-3.5 rounded-xl bg-white border-[1.5px] text-base font-medium text-[#1D1D1D] tabular-nums placeholder:text-[#8E9994] placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
                   errors.annualTurnover
                     ? "border-rose-500"
-                    : "border-[#D9D3C7] focus:border-[#1D1D1D]"
+                    : "border-[#CFCBC2] focus:border-[#1D1D1D]"
                 }`}
               />
             </div>
             {errors.annualTurnover && (
-              <p role="alert" className="text-xs font-medium text-rose-600">
+              <p role="alert" className="text-sm font-medium text-rose-600">
                 {errors.annualTurnover}
               </p>
             )}
@@ -143,7 +163,7 @@ export function Step4Questionnaire() {
         </div>
 
         {/* Employees Count */}
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <label htmlFor="employeesInput" className="block text-base font-semibold text-[#1D1D1D]">
             Number of employees
           </label>
@@ -158,28 +178,28 @@ export function Step4Questionnaire() {
             }}
             placeholder="e.g. 2"
             aria-invalid={!!errors.employeesInput}
-            className={`w-full sm:w-48 px-3.5 py-2.5 rounded-xl bg-white border text-sm text-[#16221D] tabular-nums placeholder:text-[#8E9994] focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/20 ${
+            className={`w-full sm:w-48 px-4 py-3.5 rounded-xl bg-white border-[1.5px] text-base font-medium text-[#1D1D1D] tabular-nums placeholder:text-[#8E9994] placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-[#1D1D1D]/15 ${
               errors.employeesInput
                 ? "border-rose-500"
-                : "border-[#D9D3C7] focus:border-[#1D1D1D]"
+                : "border-[#CFCBC2] focus:border-[#1D1D1D]"
             }`}
           />
-          <p className="text-xs text-[#5C6963]">
+          <p className="text-sm text-[#5C6963]">
             Include full-time and part-time staff working in the business.
           </p>
           {errors.employeesInput && (
-            <p role="alert" className="text-xs font-medium text-rose-600">
+            <p role="alert" className="text-sm font-medium text-rose-600">
               {errors.employeesInput}
             </p>
           )}
         </div>
 
         {/* Previous Claims */}
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <span className="block text-base font-semibold text-[#1D1D1D]">
             Have you had any insurance claims in the last 3 years?
           </span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {["None", "Yes, 1 or more"].map((option) => {
               const selected = answers.previousClaims === option;
               return (
@@ -191,15 +211,15 @@ export function Step4Questionnaire() {
                     clearFieldError("previousClaims");
                   }}
                   aria-pressed={selected}
-                  className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-sm font-medium transition-colors ${
+                  className={`flex items-center gap-2.5 px-5 py-3 rounded-xl border-[1.5px] text-base font-semibold transition-colors ${
                     selected
                       ? "border-[#1D1D1D] bg-[#1D1D1D]/[0.05] text-[#1D1D1D]"
-                      : "border-[#D9D3C7] bg-white text-[#16221D] hover:bg-[#FAF8F4]"
+                      : "border-[#CFCBC2] bg-white text-[#1D1D1D] hover:bg-[#FAF8F4]"
                   }`}
                 >
                   <span
-                    className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                      selected ? "border-[#1D1D1D]" : "border-[#CFC8BA]"
+                    className={`w-4 h-4 rounded-full border-[1.5px] flex items-center justify-center ${
+                      selected ? "border-[#1D1D1D]" : "border-[#B8B2A6]"
                     }`}
                   >
                     {selected && <span className="w-2 h-2 rounded-full bg-[#1D1D1D]" />}
@@ -213,12 +233,12 @@ export function Step4Questionnaire() {
 
         {/* Equipment cover amount & Cover start date */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <label htmlFor="equipmentCoverAmount" className="block text-base font-semibold text-[#1D1D1D]">
               Business equipment cover amount
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-[#5C6963]">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-base font-semibold text-[#5C6963]">
                 £
               </span>
               <input
@@ -229,12 +249,12 @@ export function Step4Questionnaire() {
                   updateAnswers({ equipmentCoverAmount: e.target.value });
                   clearFieldError("equipmentCoverAmount");
                 }}
-                className="w-full pl-8 pr-3.5 py-2.5 rounded-xl bg-white border border-[#D9D3C7] text-sm text-[#16221D] tabular-nums focus:outline-none focus:border-[#1D1D1D] focus:ring-2 focus:ring-[#1D1D1D]/20"
+                className="w-full pl-9 pr-4 py-3.5 rounded-xl bg-white border-[1.5px] border-[#CFCBC2] text-base font-medium text-[#1D1D1D] tabular-nums focus:outline-none focus:border-[#1D1D1D] focus:ring-2 focus:ring-[#1D1D1D]/15"
               />
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <label htmlFor="coverStartDate" className="block text-base font-semibold text-[#1D1D1D]">
               Cover start date
             </label>
@@ -246,7 +266,7 @@ export function Step4Questionnaire() {
                 updateAnswers({ coverStartDate: e.target.value });
                 clearFieldError("coverStartDate");
               }}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D9D3C7] text-sm text-[#16221D] tabular-nums focus:outline-none focus:border-[#1D1D1D] focus:ring-2 focus:ring-[#1D1D1D]/20"
+              className="w-full px-4 py-3.5 rounded-xl bg-white border-[1.5px] border-[#CFCBC2] text-base font-medium text-[#1D1D1D] tabular-nums focus:outline-none focus:border-[#1D1D1D] focus:ring-2 focus:ring-[#1D1D1D]/15"
             />
           </div>
         </div>
@@ -255,29 +275,19 @@ export function Step4Questionnaire() {
       {hasErrors && (
         <div
           role="alert"
-          className="flex items-center gap-2 px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700"
+          className="flex items-center gap-2 px-4 py-3.5 rounded-xl bg-rose-50 border border-rose-200 text-sm font-medium text-rose-700"
         >
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>Please fix the highlighted fields before continuing.</span>
         </div>
       )}
 
-      <div className="pt-2 flex items-center justify-end gap-4">
-        <button
-          type="button"
-          onClick={() => setCurrentStep(3)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#D9D3C7] bg-white hover:bg-[#FAF8F4] text-base font-semibold text-[#1D1D1D] transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back</span>
-        </button>
-
+      <div className="pt-2 flex items-center justify-end">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 min-w-[200px] px-10 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
+          className="w-full sm:w-auto min-w-[200px] px-10 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2"
         >
-          <span>Review answers</span>
-          <ArrowRight className="w-4 h-4" />
+          Review answers
         </button>
       </div>
     </form>
