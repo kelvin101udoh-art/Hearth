@@ -47,6 +47,7 @@ export function CertificatePreviewModal({
 }: CertificatePreviewModalProps) {
   const answers = useHearthStore((s) => s.answers);
   const monthlyPrice = useHearthStore((s) => s.monthlyPrice);
+  const quoteId = useHearthStore((s) => s.quoteId);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -158,11 +159,11 @@ export function CertificatePreviewModal({
           </dl>
 
           <div className="p-4 rounded-xl bg-[#FAF8F4] border border-[#E6E1D6] text-xs text-[#5C6963] leading-relaxed">
-            This is a preview of your schedule. Your active policy reference (
+            This is a draft preview for quote{" "}
             <span className="font-semibold text-[#1D1D1D]">
-              {COVER_DETAILS.policyReference}
+              {quoteId || "QTE-WB-2026"}
             </span>
-            ) and final certificate are issued immediately after demo checkout.
+            . Your active policy reference and final certificate are issued immediately upon completing checkout.
           </div>
 
           <div className="flex justify-end">
