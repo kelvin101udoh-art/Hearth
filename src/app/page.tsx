@@ -31,7 +31,7 @@ export default function QuoteWizardPage() {
   }
 
   return (
-    <div className="max-w-[740px] mx-auto pt-4 sm:pt-8 pb-16">
+    <div className="max-w-[740px] mx-auto pt-1 sm:pt-2 pb-10">
       <AnimatePresence mode="wait">
         <motion.div
           key={currentStep}

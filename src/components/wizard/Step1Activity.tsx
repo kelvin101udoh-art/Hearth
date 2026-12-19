@@ -56,12 +56,6 @@ const INDUSTRIES = [
   },
 ];
 
-const QUICK_TRADES = [
-  "Retail bakery selling bread, cakes and pastries",
-  "Artisan café with on-premises seating",
-  "Wholesale bakery supplying local shops",
-];
-
 export function Step1Activity() {
   const answers = useHearthStore((s) => s.answers);
   const updateAnswers = useHearthStore((s) => s.updateAnswers);
@@ -98,19 +92,19 @@ export function Step1Activity() {
   };
 
   return (
-    <form onSubmit={handleContinue} noValidate className="space-y-9">
+    <form onSubmit={handleContinue} noValidate className="space-y-6">
       {/* Big, bold headline */}
-      <div className="space-y-3">
-        <h1 className="text-4xl sm:text-[42px] font-extrabold tracking-[-0.03em] text-[#11382C] leading-[1.1]">
+      <div className="space-y-2">
+        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] text-[#11382C] leading-[1.1]">
           Let&apos;s get you covered!
         </h1>
-        <p className="text-lg font-medium text-[#16221D]">
+        <p className="text-base sm:text-lg font-medium text-[#16221D]">
           What industry best fits your business?
         </p>
       </div>
 
       {/* Big 2x3 Tactile Icon Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
         {INDUSTRIES.map((ind) => {
           const Icon = ind.icon;
           const isSelected = selectedIndustry === ind.id;
@@ -121,25 +115,25 @@ export function Step1Activity() {
               type="button"
               onClick={() => handleIndustryClick(ind)}
               aria-pressed={isSelected}
-              className={`group relative flex flex-col items-center justify-center gap-3.5 px-5 py-8 min-h-[148px] rounded-2xl border-[1.5px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2 ${
+              className={`group relative flex flex-col items-center justify-center gap-3 px-4 py-6 min-h-[126px] rounded-2xl border-[1.5px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11382C] focus-visible:ring-offset-2 ${
                 isSelected
                   ? "bg-[#11382C]/[0.05] border-[#11382C] ring-1 ring-[#11382C] shadow-md"
                   : "bg-white border-[#CFCBC2] hover:border-[#11382C] hover:shadow-md"
               }`}
             >
               {isSelected && (
-                <span className="absolute top-3 right-3 w-6 h-6 rounded-full bg-[#11382C] text-white flex items-center justify-center">
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
+                <span className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-[#11382C] text-white flex items-center justify-center">
+                  <Check className="w-3 h-3 stroke-[3]" />
                 </span>
               )}
               <div
-                className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-colors ${
+                className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
                   isSelected
                     ? "bg-[#11382C] text-white"
                     : "bg-[#FDF3EC] text-[#D96B27] group-hover:bg-[#11382C] group-hover:text-white"
                 }`}
               >
-                <Icon className="w-8 h-8 stroke-[1.8]" />
+                <Icon className="w-7 h-7 stroke-[1.8]" />
               </div>
               <span
                 className={`text-[15px] font-bold text-center leading-snug ${
@@ -153,8 +147,8 @@ export function Step1Activity() {
         })}
       </div>
 
-      {/* Taller, bolder Business Activity Input */}
-      <div className="space-y-3">
+      {/* Business Activity Input */}
+      <div className="space-y-2">
         <label
           htmlFor="businessActivity"
           className="block text-base font-semibold text-[#16221D]"
@@ -174,7 +168,7 @@ export function Step1Activity() {
             placeholder="e.g. Retail bakery selling bread, cakes and pastries"
             aria-invalid={!!error}
             aria-describedby={error ? "activity-error" : undefined}
-            className={`w-full pl-12 pr-11 py-4 rounded-xl bg-white border-[1.5px] text-base font-medium text-[#16221D] placeholder:text-[#8E9994] placeholder:font-normal shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${
+            className={`w-full pl-12 pr-11 py-3.5 rounded-xl bg-white border-[1.5px] text-base font-medium text-[#16221D] placeholder:text-[#8E9994] placeholder:font-normal shadow-2xs transition-all focus:outline-none focus:ring-2 focus:ring-[#11382C]/15 ${
               error
                 ? "border-rose-500 focus:border-rose-500"
                 : "border-[#CFCBC2] focus:border-[#11382C]"
@@ -192,31 +186,6 @@ export function Step1Activity() {
           )}
         </div>
 
-        {/* Quick-select trade chips */}
-        <div className="flex flex-wrap gap-2 pt-0.5">
-          {QUICK_TRADES.map((trade) => {
-            const active = answers.businessActivity === trade;
-            return (
-              <button
-                key={trade}
-                type="button"
-                onClick={() => {
-                  updateAnswers({ businessActivity: trade });
-                  setSelectedIndustry("bakery");
-                  setError(null);
-                }}
-                className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors ${
-                  active
-                    ? "bg-[#11382C] text-white border-[#11382C]"
-                    : "bg-white text-[#5C6963] border-[#D5D1C8] hover:border-[#11382C]/50 hover:text-[#16221D]"
-                }`}
-              >
-                {trade}
-              </button>
-            );
-          })}
-        </div>
-
         {error && (
           <p
             id="activity-error"
@@ -230,7 +199,7 @@ export function Step1Activity() {
       </div>
 
       {/* Footer Row: Trust microcopy + Big Burnt Amber Pill CTA */}
-      <div className="pt-3 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pt-1 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-sm text-[#5C6963]">
           <ShieldCheck className="w-4 h-4 text-[#11382C] shrink-0" />
           <span>No account required · Progress auto-saved in your browser.</span>
@@ -238,7 +207,7 @@ export function Step1Activity() {
 
         <button
           type="submit"
-          className="w-full sm:w-auto min-w-[210px] px-10 py-4 rounded-full bg-[#D96B27] hover:bg-[#BE591B] text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B27] focus-visible:ring-offset-2"
+          className="w-full sm:w-auto min-w-[200px] px-10 py-3.5 rounded-full bg-[#D96B27] hover:bg-[#BE591B] text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B27] focus-visible:ring-offset-2"
         >
           Continue
         </button>
