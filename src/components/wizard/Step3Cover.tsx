@@ -65,7 +65,7 @@ export function Step3Cover() {
           Core protection for {businessLabel}
         </h1>
         <p className="text-base sm:text-lg font-medium text-[#5C6963]">
-          Plain-English cover tailored to your business. Select both covers below to include them in your quote.
+          Recommended cover for your business. Confirm the protections below to include them in your quote.
         </p>
       </div>
 
