@@ -3,8 +3,6 @@
 import React from "react";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeft,
-  ArrowRight,
   Pencil,
   CheckCircle2,
   Loader2,
@@ -13,6 +11,23 @@ import {
 } from "lucide-react";
 import { useHearthStore } from "@/lib/store";
 import { COVER_DETAILS } from "@/lib/fixtures";
+
+function formatLongUkDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!match) return COVER_DETAILS.startDateLabel;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  if (Number.isNaN(date.getTime())) return COVER_DETAILS.startDateLabel;
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+function formatGbp(raw: string | undefined): string {
+  const numeric = Number((raw || "").replace(/[,£\s]/g, "") || 0);
+  return `£${numeric.toLocaleString("en-GB")}`;
+}
 
 export function Step5Summary() {
   const router = useRouter();
@@ -32,6 +47,17 @@ export function Step5Summary() {
     }
   };
 
+  const formattedEquipment = formatGbp(answers.equipmentCoverAmount || "15000");
+  const formattedTurnover = formatGbp(answers.annualTurnover);
+  const formattedStartDate = formatLongUkDate(answers.coverStartDate);
+
+  const coverSummaryText = [
+    answers.coverPublicLiability ? "£1M Public Liability" : null,
+    answers.coverBusinessEquipment ? `${formattedEquipment} Equipment` : null,
+  ]
+    .filter(Boolean)
+    .join(" & ");
+
   if (isGenerating) {
     return (
       <div className="py-10 text-center space-y-6">
@@ -40,17 +66,17 @@ export function Step5Summary() {
         </div>
         <div className="space-y-1.5">
           <h2 className="text-xl font-semibold text-[#1D1D1D]">
-            Building your quote for {answers.businessName || "Willow Bakery"}...
+            Building your quote for {answers.businessName || "your business"}...
           </h2>
           <p className="text-sm text-[#5C6963]">
-            Checking your business profile and bakery cover limits.
+            Checking your business profile and selected cover limits.
           </p>
         </div>
 
         <div className="max-w-xs mx-auto text-left space-y-2.5 pt-2">
           {[
             "Verifying business activity & premises",
-            "Applying £1M Public Liability & £15k Equipment",
+            `Applying ${coverSummaryText || "selected cover limits"}`,
             "Calculating monthly rate",
           ].map((label, idx) => (
             <div
@@ -72,15 +98,35 @@ export function Step5Summary() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#FF5C00]">
-          <CheckCircle2 className="w-3.5 h-3.5" />
-          <span>Step 5 of 5 · Check Your Answers</span>
-        </div>
-        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.1] tracking-[-0.025em] text-[#1D1D1D]">
-          Review your application
+      {/* Header with wide hanging back arrow */}
+      <div className="relative space-y-2">
+        <button
+          type="button"
+          onClick={() => setCurrentStep(4)}
+          aria-label="Back to questionnaire"
+          className="mb-2 md:mb-0 md:absolute md:-left-16 md:top-1 inline-flex items-center justify-center w-12 h-11 rounded-full text-[#1D1D1D] hover:bg-black/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D]"
+        >
+          <svg
+            width="34"
+            height="24"
+            viewBox="0 0 34 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M32 12H3M3 12L11.5 3.5M3 12L11.5 20.5"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+        <h1 className="text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] text-[#1D1D1D] leading-[1.1]">
+          Review your application.
         </h1>
-        <p className="text-sm text-[#5C6963]">
+        <p className="text-base sm:text-lg font-medium text-[#5C6963]">
           Check your details below before we generate your monthly quote.
         </p>
       </div>
@@ -183,13 +229,17 @@ export function Step5Summary() {
             <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
               <dt className="text-[#5C6963]">Public liability</dt>
               <dd className="sm:col-span-2 font-medium text-[#16221D]">
-                {COVER_DETAILS.publicLiabilityLimit}
+                {answers.coverPublicLiability
+                  ? COVER_DETAILS.publicLiabilityLimit
+                  : "Not included"}
               </dd>
             </div>
             <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
               <dt className="text-[#5C6963]">Business equipment</dt>
-              <dd className="sm:col-span-2 font-medium text-[#16221D]">
-                {COVER_DETAILS.businessEquipmentLimit} ({COVER_DETAILS.equipmentExcess})
+              <dd className="sm:col-span-2 font-medium text-[#16221D] tabular-nums">
+                {answers.coverBusinessEquipment
+                  ? `${formattedEquipment} (${COVER_DETAILS.equipmentExcess})`
+                  : "Not included"}
               </dd>
             </div>
             <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
@@ -226,7 +276,7 @@ export function Step5Summary() {
             <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
               <dt className="text-[#5C6963]">Annual turnover</dt>
               <dd className="sm:col-span-2 font-medium text-[#16221D] tabular-nums">
-                £{Number(answers.annualTurnover.replace(/[,£\s]/g, "") || 0).toLocaleString("en-GB")}
+                {formattedTurnover}
               </dd>
             </div>
             <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
@@ -244,31 +294,22 @@ export function Step5Summary() {
             <div className="px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
               <dt className="text-[#5C6963]">Cover start date</dt>
               <dd className="sm:col-span-2 font-medium text-[#16221D]">
-                {COVER_DETAILS.startDateLabel}
+                {formattedStartDate}
               </dd>
             </div>
           </dl>
         </section>
       </div>
 
-      <div className="pt-2 flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => setCurrentStep(4)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#D9D3C7] bg-white hover:bg-[#FAF8F4] text-base font-semibold text-[#1D1D1D] transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back</span>
-        </button>
-
+      {/* Footer CTA */}
+      <div className="pt-2 flex items-center justify-end">
         <button
           type="button"
           onClick={handleSubmit}
           disabled={isGenerating}
-          className="inline-flex items-center gap-2 min-w-[200px] px-10 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-60 text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D1D1D] focus-visible:ring-offset-2"
+          className="w-full sm:w-auto min-w-[220px] px-10 py-3.5 rounded-full bg-[#FF5C00] hover:bg-[#E05000] disabled:opacity-60 text-white text-base font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C00] focus-visible:ring-offset-2"
         >
-          <span>Generate my quote</span>
-          <ArrowRight className="w-4 h-4" />
+          Generate my quote
         </button>
       </div>
     </div>
