@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   CheckCircle2,
@@ -16,7 +16,7 @@ import { useHearthStore } from "@/lib/store";
 import { COVER_DETAILS } from "@/lib/fixtures";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 
-export default function PolicyConfirmationPage() {
+function PolicyConfirmationContent() {
   const params = useParams();
   const router = useRouter();
 
@@ -224,5 +224,19 @@ export default function PolicyConfirmationPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function PolicyConfirmationPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="max-w-3xl mx-auto py-12 text-center text-sm text-[#5C6963]">
+          Loading your active policy...
+        </div>
+      }
+    >
+      <PolicyConfirmationContent />
+    </Suspense>
   );
 }

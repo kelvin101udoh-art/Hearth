@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
@@ -20,7 +20,9 @@ export function AppHeader() {
           </Link>
 
           <div className="hidden md:block flex-1 max-w-md mx-4">
-            <TopStepper />
+            <Suspense fallback={<div className="h-11" />}>
+              <TopStepper />
+            </Suspense>
           </div>
 
           <div className="flex items-center gap-1.5 text-xs font-medium text-[#5C6963] bg-[#FAF8F4] border border-[#E6E1D6] px-2.5 py-1.5 rounded-full">
@@ -32,7 +34,9 @@ export function AppHeader() {
 
         {/* Mobile stepper row */}
         <div className="mt-3 md:hidden">
-          <TopStepper />
+          <Suspense fallback={<div className="h-8" />}>
+            <TopStepper />
+          </Suspense>
         </div>
       </div>
     </header>
