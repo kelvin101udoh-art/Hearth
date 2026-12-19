@@ -4,7 +4,6 @@ import {
   COVER_DETAILS,
   TEST_PAYMENT_CARD,
   WILLOW_BAKERY_FIXTURE,
-  getMonthlyRate,
 } from "./fixtures";
 
 export type QuoteStatus =
@@ -84,6 +83,54 @@ export interface HearthState {
   resetPrototype: () => void;
 }
 
+function getTodayIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function parseNumeric(raw: string | undefined, fallback: number): number {
+  const cleaned = Number((raw || "").replace(/[,£\s]/g, "").trim());
+  return Number.isFinite(cleaned) && cleaned > 0 ? cleaned : fallback;
+}
+
+/**
+ * Deterministic monthly rating engine.
+ * Preserves the exact Willow Bakery benchmark:
+ *   PL (£33) + Equipment £15k (£15) + 2 employees (£17) = £65/mo
+ *   PL (£33) + Equipment £15k (£15) + 4 employees (£34) = £82/mo
+ */
+export function calculateMonthlyQuote(
+  answers: ApplicationAnswers,
+  employeeOverride?: number
+): number {
+  const employees = Math.max(
+    1,
+    employeeOverride ?? answers.employees ?? parseNumeric(answers.employeesInput, 2)
+  );
+
+  const plBase = answers.coverPublicLiability ? 33 : 0;
+
+  const equipmentValue = parseNumeric(answers.equipmentCoverAmount, 15000);
+  const equipmentBase = answers.coverBusinessEquipment
+    ? Math.max(5, Math.round(equipmentValue / 1000))
+    : 0;
+
+  const employeeRate = answers.coverPublicLiability ? 8.5 : 4;
+  const employeeLoading = employees * employeeRate;
+
+  const turnover = parseNumeric(answers.annualTurnover, 180000);
+  const turnoverLoading =
+    turnover > 250000 ? Math.ceil((turnover - 250000) / 100000) * 5 : 0;
+
+  const subtotal = plBase + equipmentBase + employeeLoading + turnoverLoading;
+  const claimsMultiplier = answers.previousClaims === "Yes, 1 or more" ? 1.2 : 1;
+
+  return Math.max(18, Math.round(subtotal * claimsMultiplier));
+}
+
 const initialAnswers: ApplicationAnswers = {
   businessActivity: "",
   businessName: "",
@@ -99,7 +146,7 @@ const initialAnswers: ApplicationAnswers = {
   employeesInput: "",
   previousClaims: "None",
   equipmentCoverAmount: "15000",
-  coverStartDate: "2026-12-07",
+  coverStartDate: getTodayIso(),
 };
 
 const initialPaymentDetails: PaymentDetails = {
@@ -167,13 +214,15 @@ export const useHearthStore = create<HearthState>()(
           set({
             quoteStatus: "generation_failed",
             quoteError:
-              "We couldn't generate your quote right now due to a temporary rating service issue. Your answers are saved—please try again.",
+              "We couldn't generate your quote right now due to a temporary rating service issue. Your answers are saved, please try again.",
           });
           return false;
         }
 
-        const empCount = get().answers.employees ?? 2;
-        const rate = getMonthlyRate(empCount) ?? 65;
+        const currentAnswers = get().answers;
+        const empCount =
+          currentAnswers.employees ?? parseNumeric(currentAnswers.employeesInput, 2);
+        const rate = calculateMonthlyQuote(currentAnswers, empCount);
 
         set((s) => ({
           quoteStatus: "ready",
@@ -212,13 +261,12 @@ export const useHearthStore = create<HearthState>()(
             quoteStatus: "recalc_failed",
             isPriceStale: true,
             isAccepted: false,
-            quoteError:
-              "Recalculation failed. Your updated count of 4 employees is saved, but the previous £65 price is now out of date. Retry to get your current price before checkout.",
+            quoteError: `Recalculation failed. Your updated count of ${newEmployeeCount} employees is saved, but the previous £${oldPrice ?? 65} price is now out of date. Retry to get your current price before checkout.`,
           });
           return false;
         }
 
-        const newRate = getMonthlyRate(newEmployeeCount) ?? 82;
+        const newRate = calculateMonthlyQuote(get().answers, newEmployeeCount);
 
         set({
           quoteStatus: "ready",
@@ -256,8 +304,7 @@ export const useHearthStore = create<HearthState>()(
         if (get().qaFlags.failPayment) {
           set({
             paymentStatus: "failed",
-            paymentError:
-              "Payment could not be authorised. Your accepted £82/month quote and card details have been preserved—you can retry safely with no duplicate charge.",
+            paymentError: `Payment could not be authorised. Your accepted £${state.monthlyPrice ?? 82}/month quote and card details have been preserved, so you can retry safely with no duplicate charge.`,
           });
           return false;
         }
@@ -282,7 +329,7 @@ export const useHearthStore = create<HearthState>()(
       resetPrototype: () =>
         set({
           currentStep: 1,
-          answers: initialAnswers,
+          answers: { ...initialAnswers, coverStartDate: getTodayIso() },
           quoteStatus: "idle",
           quoteId: null,
           monthlyPrice: null,
